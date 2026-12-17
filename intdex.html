@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花見小路｜品牌策略整理（暖奶油粉棕互動簡報）</title>
+  <!-- Google Fonts 優雅襯線 Noto Serif TC 搭配無襯線 Noto Sans TC，離線時自動優雅降級至系統明體與黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. 設計系統與暖奶油粉棕 Brand Aesthetic 色票變數
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --bg-card-alt: #F4ECE1;
+      --border-warm: #E8DDD0;
+      --border-strong: #D6C5B3;
+
+      --accent-rose: #B87D6B;
+      --accent-rose-light: #F3E5E0;
+      --accent-rose-dark: #965E4D;
+
+      --text-cocoa: #3D2E27;
+      --text-taupe: #7A685E;
+      --text-muted: #9E8D83;
+
+      --accent-sage: #7D8C75;
+      --accent-sage-light: #E8EDE5;
+
+      --accent-ochre: #C89B63;
+      --accent-ochre-light: #F7EFE3;
+
+      --shadow-soft: 0 12px 32px -8px rgba(61, 46, 39, 0.08);
+      --shadow-card: 0 4px 16px -2px rgba(61, 46, 39, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #2B211C;
+      color: var(--text-cocoa);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. 簡報舞台容器 (16:9 寬螢幕自適應 + 完美投影比例)
+       ========================================================================== */
+    .presentation-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at center, #3A2D27 0%, #241B17 100%);
+    }
+
+    .slide-stage {
+      width: 100%;
+      height: 100%;
+      max-width: 177.78vh; /* 鎖定 16:9 黃金投影比例，寬螢幕自動滿版 */
+      max-height: 56.25vw;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background-image:
+        radial-gradient(circle at 92% 8%, rgba(184, 125, 107, 0.07) 0%, transparent 35%),
+        radial-gradient(circle at 6% 92%, rgba(125, 140, 117, 0.07) 0%, transparent 35%);
+    }
+
+    @media (max-width: 900px) {
+      .slide-stage {
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+      html, body {
+        overflow-y: auto;
+      }
+    }
+
+    /* 頂部進度條 */
+    .top-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--border-warm);
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+    .top-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-ochre));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 頂部章節導覽列 */
+    .slide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 36px;
+      border-bottom: 1px solid rgba(232, 221, 208, 0.7);
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-cocoa);
+      letter-spacing: 0.06em;
+    }
+    .brand-mini-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      display: inline-block;
+    }
+
+    .chapter-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chapter-pill {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-taupe);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+    .chapter-pill:hover {
+      background: var(--bg-card);
+      border-color: var(--border-warm);
+      color: var(--text-cocoa);
+    }
+    .chapter-pill.active {
+      background: var(--accent-rose);
+      color: #FFFDF9;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(184, 125, 107, 0.3);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      color: var(--text-cocoa);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+    .icon-btn:hover {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose-dark);
+      background: var(--accent-rose-light);
+    }
+
+    /* ==========================================================================
+       3. 投影片主內容區與轉場動畫
+       ========================================================================== */
+    .slides-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 24px 44px 18px 44px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(28px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.42s;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 5;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-28px);
+    }
+
+    /* 通用標題區塊 */
+    .slide-header {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      margin-bottom: 4px;
+    }
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 700;
+      color: var(--text-cocoa);
+      line-height: 1.25;
+    }
+    .slide-subtitle {
+      font-size: 13.5px;
+      color: var(--text-taupe);
+      margin-top: 3px;
+    }
+    .header-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-taupe);
+      white-space: nowrap;
+    }
+
+    /* 通用卡片與版面元件 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-alt {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .card-rose {
+      background: var(--accent-rose-light);
+      border: 1px solid rgba(184, 125, 107, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .card-sage {
+      background: var(--accent-sage-light);
+      border: 1px solid rgba(125, 140, 117, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .flex-1 { flex: 1; min-height: 0; }
+
+    /* 互動按鈕群組 (Tabs / Pills) */
+    .tab-group {
+      display: inline-flex;
+      background: var(--bg-card-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-warm);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-taupe);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+    .tab-btn:hover {
+      color: var(--text-cocoa);
+    }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-rose-dark);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(61, 46, 39, 0.08);
+    }
+
+    /* 標籤 Tag */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .tag-rose { background: var(--accent-rose-light); color: var(--accent-rose-dark); }
+    .tag-sage { background: var(--accent-sage-light); color: #4E5E46; }
+    .tag-ochre { background: var(--accent-ochre-light); color: #8C622B; }
+    .tag-neutral { background: var(--bg-card-alt); color: var(--text-taupe); }
+
+    /* 頁尾與控制列 */
+    .slide-footer {
+      padding: 10px 36px;
+      border-top: 1px solid rgba(232, 221, 208, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(250, 246, 240, 0.92);
+      flex-shrink: 0;
+      z-index: 25;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-card);
+      color: var(--text-cocoa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--accent-rose);
+      color: #FFFDF9;
+      border-color: var(--accent-rose);
+      transform: scale(1.05);
+    }
+    .nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .page-indicator {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--text-cocoa);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       4. 特定投影片客製樣式
+       ========================================================================== */
+    /* Slide 1 封面專屬 */
+    .cover-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      padding: 10px 8px;
+    }
+    .cover-slogan-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2vw, 26px);
+      color: var(--text-cocoa);
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      margin: 18px 0 22px 0;
+      box-shadow: var(--shadow-soft);
+    }
+    .slogan-interactive-blank {
+      display: inline-block;
+      padding: 2px 14px;
+      border-bottom: 2.5px dashed var(--accent-rose);
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .slogan-interactive-blank:hover {
+      background: var(--accent-rose);
+      color: #FFFDF9;
+      transform: translateY(-1px);
+    }
+
+    /* Slide 2 Overview 六大卡片 */
+    .overview-card {
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .overview-card:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+    .overview-card.expanded {
+      border-color: var(--accent-rose);
+      background: #FFF9F5;
+    }
+
+    /* 互動圖表 Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(61, 46, 39, 0.96);
+      color: #FFFDF9;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      max-width: 260px;
+    }
+
+    /* 象限互動圖樣式 */
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      height: 100%;
+      min-height: 290px;
+    }
+    .quad-cell {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quad-cell:hover {
+      border-color: var(--accent-rose);
+    }
+    .quad-cell.selected {
+      background: var(--accent-rose-light);
+      border-color: var(--accent-rose);
+      box-shadow: 0 6px 20px rgba(184, 125, 107, 0.18);
+    }
+    .quad-cell.target-star {
+      border: 2px solid var(--accent-rose);
+    }
+
+    /* 品牌識別卡預覽 (Slide 12) */
+    .brand-mockup-card {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F5ECE0 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      min-height: 270px;
+    }
+
+    /* 總覽模式 Overlay */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 33, 28, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      padding: 28px 40px;
+      overflow-y: auto;
+    }
+    .overview-modal.open {
+      display: flex;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .thumb-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .thumb-card:hover, .thumb-card.current {
+      border-color: var(--accent-rose);
+      transform: translateY(-3px);
+      background: #FFFDF9;
+    }
+
+    /* 滑桿自訂樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--border-warm);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(184, 125, 107, 0.4);
+    }
+
+    /* 輔助文字排版 */
+    .stat-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+    }
+    .list-clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-cocoa);
+    }
+    .list-clean li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .list-clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-rose);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation-viewport" id="presentationRoot">
+    <div class="slide-stage">
+      <!-- 頂部進度條 -->
+      <div class="top-progress-bar">
+        <div class="top-progress-fill" id="progressFill" style="width: 7.14%;"></div>
+      </div>
+
+      <!-- 頂部章節導覽列 -->
+      <header class="slide-topbar">
+        <div class="brand-mini">
+          <span class="brand-mini-dot"></span>
+          <span>花見小路 HANAMIKOJI｜品牌策略整理</span>
+        </div>
+
+        <nav class="chapter-nav" id="chapterNav">
+          <button class="chapter-pill active" data-goto="0">封面</button>
+          <button class="chapter-pill" data-goto="1">總覽</button>
+          <button class="chapter-pill" data-goto="2">01 現況與市場</button>
+          <button class="chapter-pill" data-goto="4">02 定位與競品</button>
+          <button class="chapter-pill" data-goto="6">03 銷售與客群</button>
+          <button class="chapter-pill" data-goto="9">04 品牌與產品</button>
+          <button class="chapter-pill" data-goto="11">05 命名與藍圖</button>
+          <button class="chapter-pill" data-goto="13">總結</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnOverview" title="檢視所有投影片縮圖 (G)">
+            <span>⊞ 總覽</span>
+          </button>
+          <button class="icon-btn" id="btnFullscreen" title="切換全螢幕簡報 (F)">
+            <span>⛶ 全螢幕</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 投影片主內容容器 -->
+      <main class="slides-wrapper" id="slidesWrapper">
+
+        <!-- ==================================================================
+             SLIDE 1: 封面頁
+             ================================================================== -->
+        <section class="slide active" data-title="01｜封面：花見小路品牌策略整理">
+          <div class="cover-container">
+            <div>
+              <div class="eyebrow">BRAND STRATEGY &amp; REPOSITIONING • 2026.12</div>
+              <h1 style="font-family: var(--font-serif); font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1.2; color: var(--text-cocoa); margin-top: 8px;">
+                花見小路｜品牌策略整理
+              </h1>
+              <p style="font-size: 16px; color: var(--text-taupe); margin-top: 10px; line-height: 1.6;">
+                從「文創花布鞋」的階段性使命出發，重新校準客群、產品與品牌結構，<br />
+                邁向台灣女性真實生活的下一個十年。
+              </p>
+
+              <!-- 互動標語填空切換器 -->
+              <div class="cover-slogan-box">
+                <span>從文創花布鞋，走向「</span>
+                <span class="slogan-interactive-blank" id="coverSloganBlank" title="點擊切換不同策略核心定位關鍵字">日常舒適美學鞋</span>
+                <span>」</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: -12px; margin-bottom: 20px;">
+                💡 提示：點擊上方粉棕框線關鍵字，可切換不同維度的品牌轉型詮釋
+              </p>
+
+              <!-- 六大策略主軸標籤 -->
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
+                <span class="tag tag-rose">01 現況與環境變遷</span>
+                <span class="tag tag-ochre">02 市場與品牌再造定位</span>
+                <span class="tag tag-sage">03 競品象限與銷售結構</span>
+                <span class="tag tag-rose">04 客群洞察與情境占領</span>
+                <span class="tag tag-ochre">05 Dear Her 品牌屋與三層產品</span>
+                <span class="tag tag-sage">06 命名評估與 2027 行動藍圖</span>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 1px solid var(--border-warm);">
+                <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--accent-rose); color: #FFFDF9; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 16px;">
+                  A
+                </div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--text-cocoa);">策略提案人：Abby（ABBY CC STUDIO）</div>
+                  <div style="font-size: 12px; color: var(--text-taupe);">使用鍵盤左右鍵（← / →）、空白鍵或點擊下方按鈕開始簡報</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側日系美學視覺裝飾卡 (純 SVG 精緻插畫) -->
+            <div class="card" style="height: 88%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; background: linear-gradient(165deg, #FFFDF9 0%, #F4EAE0 100%); position: relative; overflow: hidden;">
+              <div style="width: 100%; display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+                <span>EST. 2013 TAINAN</span>
+                <span>NEXT DECADE 2027</span>
+              </div>
+
+              <!-- 內嵌極簡平底鞋與花瓣線條藝術 SVG -->
+              <svg width="230" height="210" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="110" r="88" fill="#F3E5E0" opacity="0.65"/>
+                <circle cx="120" cy="110" r="68" stroke="#B87D6B" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- 優雅日系平底鞋輪廓 -->
+                <path d="M42 132 C55 134, 88 134, 122 126 C152 119, 174 106, 194 108 C202 109, 206 116, 202 124 C196 135, 165 142, 118 143 C74 144, 44 141, 38 136 C36 134, 38 132, 42 132 Z" fill="#FFFDF9" stroke="#3D2E27" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M88 132 C104 120, 134 115, 164 115" stroke="#B87D6B" stroke-width="2" stroke-linecap="round"/>
+                <!-- 花瓣點綴 -->
+                <path d="M120 42 C125 52, 135 52, 126 60 C132 69, 122 73, 120 64 C118 73, 108 69, 114 60 C105 52, 115 52, 120 42 Z" fill="#B87D6B" opacity="0.85"/>
+                <circle cx="120" cy="59" r="2.5" fill="#FFFDF9"/>
+                <path d="M172 68 C175 74, 181 74, 176 79 C179 84, 173 87, 172 81 C171 87, 165 84, 168 79 C163 74, 169 74, 172 68 Z" fill="#7D8C75" opacity="0.8"/>
+              </svg>
+
+              <div>
+                <div style="font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--text-cocoa);">Made for Her, Designed with Love</div>
+                <div style="font-size: 12.5px; color: var(--text-taupe); margin-top: 6px; line-height: 1.5;">
+                  不再只是一雙旅遊紀念的花布鞋，<br />而是陪伴她走過日常每一步的溫柔支撐。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 2: Overview 策略總覽（六大核心問題互動卡片）
+             ================================================================== -->
+        <section class="slide" data-title="02｜Overview 策略總覽：六大核心問題">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">00 • STRATEGY OVERVIEW</div>
+              <h2 class="slide-title">品牌策略六大核心命題總覽</h2>
+              <p class="slide-subtitle">點擊任一張卡片可展開核心策略結論，或點擊「前往章節」直接跳轉深入檢視</p>
+            </div>
+            <div class="header-badge">全案精華 6 大構面</div>
+          </div>
+
+          <div class="grid-3 flex-1" id="overviewCardsContainer">
+            <!-- 由 JS 動態渲染並支援點擊展開/跳轉 -->
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 3: 01 現況與環境變遷
+             ================================================================== -->
+        <section class="slide" data-title="03｜01 現況與環境變遷：時代對比與內部對齊">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">01 • CURRENT SITUATION &amp; CONTEXT</div>
+              <h2 class="slide-title">從「文創紅利」走向「日常實用」的時代轉折</h2>
+              <p class="slide-subtitle">外在消費環境劇變，加上內部四個角色視角尚未完全對齊，促成了本次品牌策略重整</p>
+            </div>
+            <div class="header-badge">2013 創業期 vs. 2027 轉型期</div>
+          </div>
+
+          <div class="grid-2 flex-1">
+            <!-- 左側：2013 vs 2027 時代對比 -->
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span class="tag tag-neutral">2013 創業環境：文創與老屋欣力</span>
+                  <span style="font-size: 12px; color: var(--text-muted);">階段性紅利</span>
+                </div>
+                <ul class="list-clean">
+                  <li>台南老屋文化、慢活旅遊興起，消費者熱衷支持「台灣設計、手作溫度、故事感」。</li>
+                  <li>花布帆布鞋具備強烈觀光紀念價值與差異化，迅速累積第一批忠實支持者。</li>
+                </ul>
+              </div>
+
+              <div class="card-rose" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="tag tag-rose">2027 消費環境：實用收斂與日常剛需</span>
+                  <span style="font-size: 12px; font-weight: 600; color: var(--accent-rose-dark);">核心挑戰</span>
+                </div>
+                <ul class="list-clean">
+                  <li><strong>文創熱度退潮：</strong>單靠「情懷與花布視覺」已難支撐高頻率復購，觀光紅利消退。</li>
+                  <li><strong>疫情後消費收斂：</strong>消費者更精打細算，購買決策回歸「實穿度、百搭性、解決痛點」。</li>
+                  <li><strong>鞋履需求轉向：</strong>休閒化、輕量化、免綁帶與全天候舒適成為主流，花布若過度繁複反而限縮穿搭場景。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 右側：團隊內部四大視角認知對齊互動器 -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h3 style="font-family: var(--font-serif); font-size: 18px;">團隊內部四大視角：認知對齊器</h3>
+                  <span style="font-size: 12px; color: var(--accent-rose);">點擊切換視角</span>
+                </div>
+
+                <div class="tab-group" id="internalViewTabs" style="width: 100%; justify-content: space-between; margin-bottom: 16px;">
+                  <button class="tab-btn active" data-view="owner">經營者視角</button>
+                  <button class="tab-btn" data-view="brand">品牌視角</button>
+                  <button class="tab-btn" data-view="product">商品視角</button>
+                  <button class="tab-btn" data-view="marketing">行銷視角</button>
+                </div>
+
+                <div id="internalViewContent" class="card-alt" style="min-height: 175px;">
+                  <!-- 由 JS 動態填入 -->
+                </div>
+              </div>
+
+              <div style="background: var(--accent-sage-light); padding: 12px 16px; border-radius: 10px; font-size: 13px; color: #3E4D37; margin-top: 12px;">
+                <strong>策略共識收斂：</strong>我們不是要否定過去 13 年的累積，而是要將「隱性的製鞋工藝與對女性的體貼」，轉化為消費者一眼看懂的「日常舒適價值」。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 4: 01 市場趨勢與電商數據（SVG 互動長條圖／折線圖）
+             ================================================================== -->
+        <section class="slide" data-title="04｜01 市場趨勢與電商數據分析">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">01 • MARKET &amp; E-COMMERCE DATA</div>
+              <h2 class="slide-title">台灣電商景氣回溫，零售成長動能明確</h2>
+              <p class="slide-subtitle">滑鼠懸停（Hover）或點擊圖表柱狀體，可檢視各季度精確營業額與年增率明細</p>
+            </div>
+            <div class="header-badge">資料來源：經濟部統計處 / momo 財報</div>
+          </div>
+
+          <div class="grid-2 flex-1">
+            <!-- 左圖：台灣電子購物及郵購業營業額 -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <h3 style="font-family: var(--font-serif); font-size: 17px;">台灣電子購物及郵購業營業額</h3>
+                  <p style="font-size: 12px; color: var(--text-taupe);">114Q1 – 115Q3 營業額（億元）與年增率趨勢</p>
+                </div>
+                <span class="tag tag-sage">115Q3 年增率 +7.76%</span>
+              </div>
+
+              <div style="flex: 1; display: flex; align-items: center; justify-content: center;" id="ecChartBox">
+                <!-- SVG 互動長條圖 + 折線圖由 JS 生成 -->
+              </div>
+
+              <div style="font-size: 12.5px; color: var(--text-taupe); background: var(--bg-card-alt); padding: 10px 12px; border-radius: 8px;">
+                <strong>數據解讀：</strong>歷經疫情後高基期盤整，2026（115年）Q2 起電商年增率重返 <strong>5.78% → 7.76%</strong> 穩健成長軌道，線上品牌仍有明確結構性機會。
+              </div>
+            </div>
+
+            <!-- 右圖：momo 2026 各季 GMV 年增率逐季攀升 -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <h3 style="font-family: var(--font-serif); font-size: 17px;">momo 2026 各季 GMV 年增率</h3>
+                  <p style="font-size: 12px; color: var(--text-taupe);">2026 Q1 – Q3 逐季加速成長表現</p>
+                </div>
+                <span class="tag tag-rose">Q3 攀升至 +11.4%</span>
+              </div>
+
+              <div style="flex: 1; display: flex; align-items: center; justify-content: center;" id="momoChartBox">
+                <!-- SVG 互動成長圖由 JS 生成 -->
+              </div>
+
+              <div style="font-size: 12.5px; color: var(--text-taupe); background: var(--accent-rose-light); padding: 10px 12px; border-radius: 8px;">
+                <strong>策略啟示：</strong>台灣女鞋市場並非萎縮，而是消費者向「產品力清晰、能快速解決穿搭與舒適需求」的品牌集中；花見小路必須完成定位升級以承接回溫買氣。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 5: 02 品牌定位與再造象限（互動四象限矩陣）
+             ================================================================== -->
+        <section class="slide" data-title="05｜02 品牌定位與再造象限">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">02 • BRAND REBRANDING MATRIX</div>
+              <h2 class="slide-title">花見小路需要的是「等級三：戰略轉型」</h2>
+              <p class="slide-subtitle">點擊切換兩種策略矩陣，並點擊任一象限檢視策略定義與花見小路落點</p>
+            </div>
+            <div class="tab-group" id="matrixModeTabs">
+              <button class="tab-btn active" data-matrix="rebrand">矩陣 A：品牌再造四等級</button>
+              <button class="tab-btn" data-matrix="carrier">矩陣 B：品牌載體定位象限</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; flex: 1; min-height: 0;">
+            <!-- 左側互動四象限 -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div id="matrixAxisTop" style="text-align: center; font-size: 12px; font-weight: 600; color: var(--accent-rose); margin-bottom: 8px;">
+                ▲ 高核心戰略改變程度（客群重定義、價值主張重塑）
+              </div>
+              <div class="quadrant-grid flex-1" id="quadrantCellsContainer">
+                <!-- 由 JS 渲染 4 個互動象限 -->
+              </div>
+              <div id="matrixAxisBottom" style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-taupe); margin-top: 8px; padding: 0 6px;">
+                <span>◀ 局部觸點微調</span>
+                <span>全面系統變動範圍 ▶</span>
+              </div>
+            </div>
+
+            <!-- 右側詳細說明面板 -->
+            <div class="card-rose" style="display: flex; flex-direction: column; justify-content: space-between;" id="quadrantDetailPanel">
+              <!-- 由 JS 動態更新 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 6: 03 品牌案例與競品象限（互動競品地圖）
+             ================================================================== -->
+        <section class="slide" data-title="06｜03 品牌案例與競品象限分析">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">03 • COMPETITIVE LANDSCAPE &amp; BENCHMARKS</div>
+              <h2 class="slide-title">競品象限卡位：打造「VIVAIA 半價以下」的日常美學鞋</h2>
+              <p class="slide-subtitle">點擊篩選不同品牌群組，觀察花見小路在「日常舒適 × 特色設計」的黃金缺口</p>
+            </div>
+            <div class="tab-group" id="compFilterTabs">
+              <button class="tab-btn active" data-comp="all">全部顯示</button>
+              <button class="tab-btn" data-comp="intl">國際大牌</button>
+              <button class="tab-btn" data-comp="tw">台灣舒適女鞋</button>
+              <button class="tab-btn" data-comp="craft">文創職人/跨界</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; flex: 1; min-height: 0;">
+            <!-- 左側互動競品散佈象限 SVG -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+              <div id="compScatterContainer" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <!-- SVG 互動競品散佈圖由 JS 生成 -->
+              </div>
+            </div>
+
+            <!-- 右側標竿案例啟示 (VIVAIA & Onitsuka Tiger) -->
+            <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;">
+              <div class="card" style="border-left: 4px solid var(--accent-rose);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <strong style="font-family: var(--font-serif); font-size: 16px;">標竿案例 1｜VIVAIA</strong>
+                  <span class="tag tag-rose">編織環保舒適平底鞋</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-taupe); line-height: 1.55;">
+                  以「可機洗、寬楦舒適、極簡優雅線條」切入現代女性日常通勤，均價約 NT$4,000–5,500。<br />
+                  <strong style="color: var(--text-cocoa);">花見小路機會：</strong>具備同等甚至更貼合亞洲寬腳板的舒適度，且價格帶落在<strong>其半價以下（NT$1,680–2,480）</strong>，性價比極具爆發力。
+                </p>
+              </div>
+
+              <div class="card" style="border-left: 4px solid var(--accent-sage);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <strong style="font-family: var(--font-serif); font-size: 16px;">標竿案例 2｜Onitsuka Tiger</strong>
+                  <span class="tag tag-sage">文化底蘊 × 現代極簡</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-taupe); line-height: 1.55;">
+                  保留日本工藝與經典虎爪線條，但將鞋型瘦身、材質現代化，成功從運動鞋轉型為全球時尚日常穿搭單品。<br />
+                  <strong style="color: var(--text-cocoa);">花見小路機會：</strong>保留職人溫度與花布基因，但轉化為「素面為主、局部精緻點綴」的現代審美。
+                </p>
+              </div>
+
+              <div class="card-alt" style="font-size: 12.5px; color: var(--text-cocoa);">
+                <strong>避開紅海策略：</strong>不與 D+AF / Ann'S 拚快時尚低價流血戰，也不與林果良品拚高單價正裝皮鞋，穩占<strong>「日常高質感休閒女鞋」</strong>甜區。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 7: 04 銷售結構與主力商品數據（互動圓餅圖/環圈圖 + 通路切換）
+             ================================================================== -->
+        <section class="slide" data-title="07｜04 銷售結構與主力商品數據">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">04 • SALES STRUCTURE &amp; HERO PRODUCT</div>
+              <h2 class="slide-title">主力商品高度集中，通路結構存在 3 倍成長潛力</h2>
+              <p class="slide-subtitle">點擊切換不同通路與十年趨勢，懸停或點擊圓餅區塊檢視數量與營業額貢獻比例</p>
+            </div>
+            <div class="tab-group" id="salesChannelTabs">
+              <button class="tab-btn active" data-channel="web">近 1 年官網</button>
+              <button class="tab-btn" data-channel="huashan">2026 華山</button>
+              <button class="tab-btn" data-channel="hayashi">2026 林百貨</button>
+              <button class="tab-btn" data-channel="decade">近 10 年演變與推估</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; flex: 1; min-height: 0;" id="salesContentGrid">
+            <!-- 左側互動 SVG 圓餅圖（雙環圈：外圈營業額占比 / 內圈銷售數量占比）或 10年趨勢圖 -->
+            <div class="card" style="display: flex; flex-direction: column; align-items: center; justify-content: center;" id="salesChartContainer">
+              <!-- 由 JS 動態生成互動圓餅圖 -->
+            </div>
+
+            <!-- 右側通路數據洞察與成長試算卡片 -->
+            <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;" id="salesInsightContainer">
+              <!-- 由 JS 動態更新 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 8: 04 客群策略與老化／擴散漏斗（互動客群切換與回流試算）
+             ================================================================== -->
+        <section class="slide" data-title="08｜04 客群策略：核心穩固與雙向擴散">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">04 • AUDIENCE STRATEGY &amp; RETENTION</div>
+              <h2 class="slide-title">從「年齡標籤」轉向「真實身形與步行需求」</h2>
+              <p class="slide-subtitle">基於 1,200 份問卷洞察：先穩固 35y+ 寬鬆舒適主力，再向 28–32y 與 52y+ 雙向擴散</p>
+            </div>
+            <div class="header-badge">問卷樣本 N = 1,200 份真實回饋</div>
+          </div>
+
+          <div class="grid-2 flex-1">
+            <!-- 左側：客群結構切換器 -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="tab-group" id="audienceTabs" style="width: 100%; justify-content: space-between; margin-bottom: 14px;">
+                  <button class="tab-btn active" data-aud="core">既有主力：35y+ 女性與主婦</button>
+                  <button class="tab-btn" data-aud="expand28">擴散 A：28–32y 辦公室穿搭</button>
+                  <button class="tab-btn" data-aud="expand52">擴散 B：52y+ 紮實安定感</button>
+                </div>
+
+                <div id="audienceDetailBox">
+                  <!-- 由 JS 動態渲染 -->
+                </div>
+              </div>
+
+              <div class="card-alt" style="font-size: 13px; color: var(--text-cocoa);">
+                <strong>核心選鞋公式：</strong>「品牌熟悉度」降低試錯風險 ×「高穿搭彈性」符合生活場景 → 成為她鞋櫃裡出勤率最高的一雙鞋。
+              </div>
+            </div>
+
+            <!-- 右側：老顧客回流營收成長互動試算器 -->
+            <div class="card-rose" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="tag tag-rose" style="margin-bottom: 8px;">老客喚醒與復購槓桿</span>
+                <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px;">
+                  老顧客回流率提升試算器
+                </h3>
+                <p style="font-size: 13.5px; color: var(--text-taupe); line-height: 1.55;">
+                  品牌擁有大量早期購入花布鞋、但因款式不再符合現階段穿搭而沉睡的舊客。只要推出「素面好搭、維持寬楦舒適」的新經典款，即可有效喚醒舊客回購。
+                </p>
+
+                <div class="card" style="margin-top: 16px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 13px; font-weight: 600;">目標老顧客回流率：</span>
+                    <span class="stat-num" style="font-size: 26px;" id="retentionRateVal">40%</span>
+                  </div>
+                  <input type="range" id="retentionSlider" min="20" max="55" step="5" value="40" />
+                  <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
+                    <span>現況基準 20%</span>
+                    <span>策略目標 40%</span>
+                    <span>樂觀情境 55%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="background: #FFFDF9; display: flex; align-items: center; justify-content: space-between; margin-top: 14px;">
+                <div>
+                  <div style="font-size: 12.5px; color: var(--text-taupe);">預估帶動整體營業額淨成長</div>
+                  <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">無需高昂新客獲客成本（CAC）</div>
+                </div>
+                <div class="stat-num" style="font-size: 32px; color: var(--accent-sage);" id="revenueLiftVal">+20.0%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 9: 04 客群日常情境與心智占領點
+             ================================================================== -->
+        <section class="slide" data-title="09｜04 客群日常情境與心智占領點">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">04 • EVERYDAY MOMENTS &amp; MIND-SHARE</div>
+              <h2 class="slide-title">占領「介於拖鞋與正式鞋之間」的黃金心智</h2>
+              <p class="slide-subtitle">點擊下方四個真實生活場景，檢視對應的痛點洞察與商品機能設計機會</p>
+            </div>
+            <div class="header-badge">Category Entry Points (CEPs)</div>
+          </div>
+
+          <!-- 核心 Trigger 橫幅 -->
+          <div class="card-rose" style="text-align: center; padding: 16px 24px; margin-bottom: 16px; flex-shrink: 0;">
+            <div style="font-size: 12px; font-weight: 600; color: var(--accent-rose-dark); letter-spacing: 0.08em; margin-bottom: 4px;">
+              CORE CONSUMER TRIGGER • 核心購買觸發點
+            </div>
+            <div style="font-family: var(--font-serif); font-size: clamp(18px, 1.9vw, 24px); font-weight: 700; color: var(--text-cocoa);">
+              「不想穿拖鞋出門太隨便，也不想穿上班鞋那麼不舒服。」
+            </div>
+          </div>
+
+          <!-- 四大生活場景互動卡片 -->
+          <div class="grid-4" style="margin-bottom: 14px;" id="scenarioCardsRow">
+            <!-- 由 JS 渲染 4 個可點擊場景 -->
+          </div>
+
+          <!-- 動態顯示選中場景的商品細節機會 -->
+          <div class="card flex-1" style="display: flex; align-items: center; justify-content: space-between; gap: 24px;" id="scenarioDetailBox">
+            <!-- 由 JS 動態更新 -->
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 10: 05 品牌內核與五大提問收斂（Dear Her 品牌屋）
+             ================================================================== -->
+        <section class="slide" data-title="10｜05 品牌內核：Dear Her 品牌屋">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">05 • BRAND HOUSE &amp; CORE ESSENCE</div>
+              <h2 class="slide-title">Dear Her 品牌屋：微職人精神與資產鬆綁</h2>
+              <p class="slide-subtitle">點擊品牌屋的任一結構區塊，展開詳細品牌定義與執行準則</p>
+            </div>
+            <div class="header-badge">品牌原型：小固執的蝸牛 🐌</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; flex: 1; min-height: 0;">
+            <!-- 左側互動品牌屋架構 -->
+            <div style="display: flex; flex-direction: column; gap: 10px; justify-content: space-between;" id="brandHouseBlocks">
+              <!-- 屋頂：Mission -->
+              <div class="card-rose house-part active" data-part="mission" style="cursor: pointer; text-align: center; border-radius: 24px 24px 12px 12px;">
+                <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-rose-dark); letter-spacing: 0.1em;">BRAND MISSION • 品牌使命</div>
+                <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin-top: 2px;">Made for Her, Designed with Love</div>
+                <div style="font-size: 13px; color: var(--text-taupe); margin-top: 2px;">為她的真實日常而生，用溫柔細節承接每一步的重量</div>
+              </div>
+
+              <!-- 中層：Vision -->
+              <div class="card house-part" data-part="vision" style="cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 11.5px; font-weight: 700; color: var(--accent-sage);">BRAND VISION • 品牌願景</span>
+                  <span class="tag tag-sage">5 年中長期目標</span>
+                </div>
+                <div style="font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin-top: 4px;">
+                  成為 32–48 歲台灣女性「日常舒適平底鞋」的首選指標品牌
+                </div>
+              </div>
+
+              <!-- 支柱：Core Values & Archetype -->
+              <div class="grid-2" style="flex: 1;">
+                <div class="card house-part" data-part="archetype" style="cursor: pointer;">
+                  <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-ochre);">BRAND PERSONALITY • 品牌個性</div>
+                  <div style="font-family: var(--font-serif); font-size: 16px; font-weight: 700; margin-top: 4px;">微職人：小固執的蝸牛</div>
+                  <p style="font-size: 12.5px; color: var(--text-taupe); margin-top: 4px;">不盲從快時尚速度，只對楦頭弧度、鞋墊支撐與耐穿度有一份溫柔的堅持。</p>
+                </div>
+
+                <div class="card house-part" data-part="unbinding" style="cursor: pointer;">
+                  <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-rose);">ASSET UNBINDING • 資產鬆綁原則</div>
+                  <div style="font-family: var(--font-serif); font-size: 16px; font-weight: 700; margin-top: 4px;">保留靈魂，解放材料與產地</div>
+                  <p style="font-size: 12.5px; color: var(--text-taupe); margin-top: 4px;">保留花布美學基因與製鞋經驗，不再被單一帆布材質或單一工廠產能綁死。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側詳細解析面板 -->
+            <div class="card-alt" style="display: flex; flex-direction: column; justify-content: space-between;" id="brandHouseDetail">
+              <!-- 由 JS 動態填充 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 11: 05 產品策略：三層產品組合（互動資源配置圖）
+             ================================================================== -->
+        <section class="slide" data-title="11｜05 產品策略：三層產品組合與溝通轉譯">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">05 • PRODUCT ARCHITECTURE &amp; MESSAGING</div>
+              <h2 class="slide-title">三層產品組合與「消費者利益語言」轉譯</h2>
+              <p class="slide-subtitle">資源優先順序明確：01 核心引流款 ＞ 02 品牌辨識款 ＞ 03 場景延伸款（點擊檢視配置細節）</p>
+            </div>
+            <div class="header-badge">資源配置比例：60% : 25% : 15%</div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 14px;" id="productTierCards">
+            <!-- 由 JS 渲染 3 張可點擊產品層級卡 -->
+          </div>
+
+          <!-- 底部：選中層級細節 + 工法轉譯對照表 -->
+          <div class="grid-2 flex-1">
+            <div class="card-rose" id="productTierDetail" style="display: flex; flex-direction: column; justify-content: center;">
+              <!-- 由 JS 動態更新 -->
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--accent-sage); letter-spacing: 0.06em; margin-bottom: 8px;">
+                VALUE TRANSLATION • 商品溝通語言轉譯
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-card-alt); padding: 8px 12px; border-radius: 8px;">
+                  <span style="color: var(--text-muted); text-decoration: line-through;">傳統加硫製鞋工法</span>
+                  <span style="color: var(--accent-rose); font-weight: 700;">➔ 輕量貼地、久走不累、柔韌耐穿</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-card-alt); padding: 8px 12px; border-radius: 8px;">
+                  <span style="color: var(--text-muted); text-decoration: line-through;">高密度乳膠真皮鞋墊</span>
+                  <span style="color: var(--accent-rose); font-weight: 700;">➔ 踩進雲朵般的回彈支撐、透氣不悶汗</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-card-alt); padding: 8px 12px; border-radius: 8px;">
+                  <span style="color: var(--text-muted); text-decoration: line-through;">台日師傅手工楦頭調整</span>
+                  <span style="color: var(--accent-rose); font-weight: 700;">➔ 寬腳板與拇指外翻也能溫柔包覆不磨腳</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 12: 06 品牌命名評估與副標方向（互動品牌識別預覽器）
+             ================================================================== -->
+        <section class="slide" data-title="12｜06 品牌命名評估與副標方向">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">06 • BRAND NAMING &amp; TAGLINE SYSTEM</div>
+              <h2 class="slide-title">保留「花見小路」散步詩意，用副標建立品類認知</h2>
+              <p class="slide-subtitle">點擊右側 5 組命名與副標方案，即時預覽鞋盒、吊牌與官網識別呈現效果</p>
+            </div>
+            <div class="header-badge">2025 台灣旅日達 670 萬人次</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; flex: 1; min-height: 0;">
+            <!-- 左側：即時品牌識別預覽器 -->
+            <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;">
+              <div class="brand-mockup-card" id="brandMockupPreview">
+                <!-- 由 JS 動態渲染視覺識別預覽 -->
+              </div>
+
+              <div class="card-alt" style="font-size: 12.5px; line-height: 1.55; color: var(--text-cocoa);">
+                <strong>命名策略洞察：</strong>2025 年台灣旅日高達 670 萬人次，「花見小路」若無副標輔助，易被誤認為京都伴手禮或單一花布包袋。透過<strong>「品牌名＋品類功能副標」</strong>，可零成本保留 13 年 SEO 與老客記憶，同時瞬間對齊舒適鞋履定位。
+              </div>
+            </div>
+
+            <!-- 右側：5 組命名與副標互動切換器 -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-family: var(--font-serif); font-size: 17px; margin-bottom: 10px;">點擊切換 5 組命名提案進行評估</h3>
+                <div style="display: flex; flex-direction: column; gap: 8px;" id="namingOptionsList">
+                  <!-- 由 JS 渲染 5 組提案按鈕 -->
+                </div>
+              </div>
+
+              <div id="namingEvaluationBox" class="card-rose" style="margin-top: 10px; font-size: 13px;">
+                <!-- 由 JS 動態更新該提案的優劣勢評估 -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 13: 06 短・中・長期發展藍圖與 2027 行動路線圖
+             ================================================================== -->
+        <section class="slide" data-title="13｜06 短中長期發展藍圖與 2027 行動清單">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">06 • STRATEGIC ROADMAP &amp; 2027 ACTION PLAN</div>
+              <h2 class="slide-title">從「固本對焦」到「年營收破億與 B 型企業」的十年藍圖</h2>
+              <p class="slide-subtitle">點擊切換檢視「短・中・長期策略階段」與「2027 前 12 個月落地行動路線圖」</p>
+            </div>
+            <div class="tab-group" id="roadmapTabs">
+              <button class="tab-btn active" data-road="horizon">短・中・長期發展藍圖</button>
+              <button class="tab-btn" data-road="plan2027">2027 前 12 個月行動清單</button>
+            </div>
+          </div>
+
+          <div class="flex-1" id="roadmapContentContainer" style="display: flex; flex-direction: column; justify-content: center;">
+            <!-- 由 JS 動態渲染時間軸卡片 -->
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SLIDE 14: 策略總結與結語頁
+             ================================================================== -->
+        <section class="slide" data-title="14｜策略總結與結語">
+          <div class="slide-header">
+            <div>
+              <div class="eyebrow">CONCLUSION • STRATEGIC CONVERGENCE</div>
+              <h2 class="slide-title">三個維度的策略收斂：讓花見小路走進日常</h2>
+              <p class="slide-subtitle">所有分析與重整，最終都回歸到這三個最清晰的方向改變</p>
+            </div>
+            <div class="header-badge">ABBY CC STUDIO 策略結語</div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 18px;">
+            <div class="card" style="border-top: 4px solid var(--accent-rose);">
+              <div class="tag tag-rose" style="margin-bottom: 10px;">維度一｜客群收斂</div>
+              <h3 style="font-family: var(--font-serif); font-size: 19px; margin-bottom: 8px;">從「年齡標籤」<br />➔「真實生活需求」</h3>
+              <p style="font-size: 13.5px; color: var(--text-taupe); line-height: 1.6;">
+                不再用僵化的年齡層框限設計，而是聚焦 55–70kg 真實身形、寬腳板、拇指外翻與高步行量女性，解決「既要得體又要絕對舒適」的日常剛需。
+              </p>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--accent-ochre);">
+              <div class="tag tag-ochre" style="margin-bottom: 10px;">維度二｜產品收斂</div>
+              <h3 style="font-family: var(--font-serif); font-size: 19px; margin-bottom: 8px;">從「材質工法」<br />➔「具體穿著利益」</h3>
+              <p style="font-size: 13.5px; color: var(--text-taupe); line-height: 1.6;">
+                以 60% 素面百搭引流款打頭陣，搭配免綁帶、防潑水、快乾易保養等體貼細節，將師傅工藝轉譯為消費者一眼有感的穿著幸福感。
+              </p>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--accent-sage);">
+              <div class="tag tag-sage" style="margin-bottom: 10px;">維度三｜品牌收斂</div>
+              <h3 style="font-family: var(--font-serif); font-size: 19px; margin-bottom: 8px;">從「花布文創」<br />➔「日常舒適美學」</h3>
+              <p style="font-size: 13.5px; color: var(--text-taupe); line-height: 1.6;">
+                保留「小固執的蝸牛」微職人溫柔靈魂，卸下單一花布與紀念品的包袱，讓花見小路成為陪伴台灣女性未來十年的日常舒適鞋履首選。
+              </p>
+            </div>
+          </div>
+
+          <!-- 底部結語卡片 -->
+          <div class="card-rose flex-1" style="display: flex; align-items: center; justify-content: space-between; padding: 22px 32px; gap: 24px;">
+            <div>
+              <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--text-cocoa);">
+                「好的品牌轉型，不是變成另一個人，而是讓原來的溫柔被更多人穿進日常。」
+              </div>
+              <div style="font-size: 13.5px; color: var(--text-taupe); margin-top: 8px;">
+                感謝花見小路團隊的信任與深度共創 • 策略整理：<strong>Abby（ABBY CC STUDIO）</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;">
+              <button class="icon-btn" id="btnRestartDeck" style="background: var(--accent-rose); color: #FFFDF9; border-color: var(--accent-rose); padding: 10px 18px; font-size: 13.5px; font-weight: 600;">
+                ↺ 重新播放簡報
+              </button>
+              <button class="icon-btn" id="btnOpenOverviewBottom" style="justify-content: center;">
+                ⊞ 檢視全部 14 頁總覽
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- 底部品牌頁尾與頁碼控制列 -->
+      <footer class="slide-footer">
+        <div>ABBY CC STUDIO / BRAND STRATEGY © 2026.12 — 花見小路 HANAMIKOJI</div>
+
+        <div class="nav-controls">
+          <button class="nav-arrow" id="btnPrev" title="上一頁 (←)">◀</button>
+          <span class="page-indicator" id="pageIndicator">01 / 14</span>
+          <button class="nav-arrow" id="btnNext" title="下一頁 (→ 或 Space)">▶</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 互動圖表懸停提示框 -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
+  <!-- 總覽模式 Modal (Slide Overview Grid) -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="display: flex; justify-content: space-between; align-items: center; color: #FFFDF9;">
+      <div>
+        <h2 style="font-family: var(--font-serif); font-size: 22px;">花見小路｜品牌策略簡報總覽（共 14 頁）</h2>
+        <p style="font-size: 13px; color: #D6C5B3; margin-top: 4px;">點擊任一投影片縮圖即可快速跳轉，或按 ESC 關閉總覽</p>
+      </div>
+      <button class="icon-btn" id="btnCloseOverview" style="padding: 8px 16px; font-size: 13px;">✕ 關閉總覽</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- ==========================================================================
+       5. 完整互動邏輯腳本 (Vanilla JS + SVG 互動圖表引擎)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         A. 核心投影片導覽引擎 (Slide Engine)
+         ------------------------------------------------------------------------ */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+
+      const progressFill = document.getElementById('progressFill');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const chapterPills = Array.from(document.querySelectorAll('.chapter-pill'));
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+
+      // 章節對應表 (根據當前頁碼高亮對應頂部章節按鈕)
+      const chapterRanges = [
+        { max: 0, pillIndex: 0 },
+        { max: 1, pillIndex: 1 },
+        { max: 3, pillIndex: 2 },
+        { max: 5, pillIndex: 3 },
+        { max: 8, pillIndex: 4 },
+        { max: 10, pillIndex: 5 },
+        { max: 12, pillIndex: 6 },
+        { max: 13, pillIndex: 7 }
+      ];
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        currentSlide = index;
+
+        slides.forEach((slide, i) => {
+          slide.classList.remove('active', 'prev');
+          if (i === currentSlide) {
+            slide.classList.add('active');
+            slide.scrollTop = 0;
+          } else if (i < currentSlide) {
+            slide.classList.add('prev');
+          }
+        });
+
+        // 更新進度條與頁碼
+        const pct = ((currentSlide + 1) / totalSlides) * 100;
+        progressFill.style.width = `${pct}%`;
+        const numStr = String(currentSlide + 1).padStart(2, '0');
+        const totStr = String(totalSlides).padStart(2, '0');
+        pageIndicator.textContent = `${numStr} / ${totStr}`;
+
+        btnPrev.disabled = currentSlide === 0;
+        btnNext.disabled = currentSlide === totalSlides - 1;
+
+        // 更新頂部章節高亮
+        const matched = chapterRanges.find(r => currentSlide <= r.max);
+        chapterPills.forEach((pill, idx) => {
+          pill.classList.toggle('active', matched && idx === matched.pillIndex);
+        });
+      }
+
+      btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      chapterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const target = parseInt(pill.getAttribute('data-goto'), 10);
+          goToSlide(target);
+        });
+      });
+
+      // 鍵盤操作支援 (← / → / Space / G / F / Escape)
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') overviewModal.classList.remove('open');
+          return;
+        }
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          openOverview();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+      // 全螢幕切換
+      function toggleFullscreen() {
+        const root = document.getElementById('presentationRoot');
+        if (!document.fullscreenElement) {
+          if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+      }
+      document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+
+      // 總覽模式 (Slide Overview Grid)
+      function openOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const title = s.getAttribute('data-title') || `Slide ${idx + 1}`;
+          const card = document.createElement('div');
+          card.className = `thumb-card ${idx === currentSlide ? 'current' : ''}`;
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--accent-rose); font-weight:700; margin-bottom:6px;">
+              <span>SLIDE ${String(idx + 1).padStart(2, '0')}</span>
+              <span>${idx === currentSlide ? '● 目前頁面' : '點擊前往'}</span>
+            </div>
+            <div style="font-family:var(--font-serif); font-size:14px; font-weight:700; color:var(--text-cocoa); line-height:1.4;">
+              ${title}
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            goToSlide(idx);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(card);
+        });
+        overviewModal.classList.add('open');
+      }
+
+      document.getElementById('btnOverview').addEventListener('click', openOverview);
+      document.getElementById('btnOpenOverviewBottom').addEventListener('click', openOverview);
+      document.getElementById('btnCloseOverview').addEventListener('click', () => overviewModal.classList.remove('open'));
+      document.getElementById('btnRestartDeck').addEventListener('click', () => goToSlide(0));
+
+      /* ------------------------------------------------------------------------
+         B. Tooltip 工具函式
+         ------------------------------------------------------------------------ */
+      const tooltipEl = document.getElementById('chartTooltip');
+      function showTooltip(evt, html) {
+        tooltipEl.innerHTML = html;
+        tooltipEl.style.opacity = '1';
+        const x = Math.min(evt.clientX + 14, window.innerWidth - 280);
+        const y = Math.min(evt.clientY + 14, window.innerHeight - 110);
+        tooltipEl.style.left = `${x}px`;
+        tooltipEl.style.top = `${y}px`;
+      }
+      function hideTooltip() {
+        tooltipEl.style.opacity = '0';
+      }
+
+      /* ------------------------------------------------------------------------
+         C. Slide 1：封面標語互動切換器
+         ------------------------------------------------------------------------ */
+      const sloganOptions = [
+        '日常舒適美學鞋',
+        '32–48 歲女性首選平底鞋',
+        '溫柔承接每一步的質感鞋履',
+        '不需費力穿搭的日常好走鞋'
+      ];
+      let sloganIdx = 0;
+      const sloganBlank = document.getElementById('coverSloganBlank');
+      sloganBlank.addEventListener('click', () => {
+        sloganIdx = (sloganIdx + 1) % sloganOptions.length;
+        sloganBlank.textContent = sloganOptions[sloganIdx];
+      });
+
+      /* ------------------------------------------------------------------------
+         D. Slide 2：Overview 六大核心命題互動卡片
+         ------------------------------------------------------------------------ */
+      const overviewData = [
+        {
+          num: '01',
+          tag: '現況與市場',
+          q: '為什麼花見小路現在必須轉型？',
+          summary: '文創觀光紅利退潮，疫情後消費回歸日常剛需；台灣電商與零售正重返成長軌道（momo Q3 +11.4%），必須完成品牌升級以承接回溫買氣。',
+          goto: 2
+        },
+        {
+          num: '02',
+          tag: '再造定位',
+          q: '品牌需要多大程度的改變？',
+          summary: '定調為「等級三：戰略轉型」——保留微職人製鞋靈魂，但重新定義客群、溝通語言與產品結構，切入「日常 × 附加價值」甜區。',
+          goto: 4
+        },
+        {
+          num: '03',
+          tag: '競品卡位',
+          q: '在市場上我們的差異化位置在哪？',
+          summary: '避開快時尚低價紅海，對標 VIVAIA 的日常極簡舒適美學，憑藉「VIVAIA 半價以下」與亞洲寬楦版型建立高性價比護城河。',
+          goto: 5
+        },
+        {
+          num: '04',
+          tag: '銷售與客群',
+          q: '誰是我們的核心買家？成長潛力在哪？',
+          summary: '主力商品「黃老闆鞋」貢獻官網 66% 營收；聚焦 35y+ 寬鬆舒適女性並向 28–32y 擴散，喚醒老客回流至 40% 可帶動 +20% 營收。',
+          goto: 6
+        },
+        {
+          num: '05',
+          tag: '品牌與產品',
+          q: '未來的產品組合與品牌內核是什麼？',
+          summary: '建立 Dear Her 品牌屋（小固執的蝸牛），資源集中 60% 素面百搭引流款、25% 印花辨識款、15% 防潑水旅行延伸款。',
+          goto: 9
+        },
+        {
+          num: '06',
+          tag: '命名與藍圖',
+          q: '品牌名稱該不該改？2027 怎麼落地？',
+          summary: '保留「花見小路 Hanamikoji」詩意資產並加上功能副標；依循 2027 Q1–Q4 三階段路線圖穩健推進，邁向破億與 B 型企業。',
+          goto: 11
+        }
+      ];
+
+      const overviewContainer = document.getElementById('overviewCardsContainer');
+      overviewData.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'card overview-card';
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="stat-num" style="font-size:22px;">${item.num}</span>
+              <span class="tag tag-rose">${item.tag}</span>
+            </div>
+            <h3 style="font-family:var(--font-serif); font-size:16.5px; font-weight:700; color:var(--text-cocoa); margin-bottom:8px;">
+              ${item.q}
+            </h3>
+            <p class="ov-summary" style="font-size:13px; color:var(--text-taupe); line-height:1.55;">
+              ${item.summary}
+            </p>
+          </div>
+          <div style="margin-top:12px; padding-top:8px; border-top:1px dashed var(--border-warm); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--accent-rose-dark); font-weight:600;">
+            <span>點擊查看詳細數據與策略</span>
+            <span>前往投影片 ➔</span>
+          </div>
+        `;
+        card.addEventListener('click', () => goToSlide(item.goto));
+        overviewContainer.appendChild(card);
+      });
+
+      /* ------------------------------------------------------------------------
+         E. Slide 3：團隊內部四大視角互動切換器
+         ------------------------------------------------------------------------ */
+      const internalViews = {
+        owner: {
+          title: '經營者視角｜穩健獲利與永續傳承',
+          pain: '擔心單一主力商品（黃老闆鞋）生命週期老化，且線下專櫃受觀光人流波動影響大。',
+          goal: '建立可複製的爆款開發模型，提升全通路坪效與老客復購率，朝向年營收破億與 B 型企業邁進。'
+        },
+        brand: {
+          title: '品牌視角｜擺脫「只能旅遊穿」的刻板印象',
+          pain: '消費者覺得花布鞋很美、很有台灣味，但「平時上班或接送小孩不知道怎麼搭」。',
+          goal: '將花布退居為精緻點綴，讓「溫柔、舒適、自在散步」成為日常穿搭的第一聯想。'
+        },
+        product: {
+          title: '商品視角｜從工廠工藝轉向使用者痛點',
+          pain: '過去習慣強調加硫工法、手工貼合與花布開發，但消費者更在意「會不會磨腳、好不好洗」。',
+          goal: '鬆綁材料與產地限制，導入防潑水、輕量化與寬楦支撐科技，打造高出勤率鞋款。'
+        },
+        marketing: {
+          title: '行銷視角｜降低新客理解成本與溝通阻力',
+          pain: '「花見小路」名字帶有濃厚日本京都聯想，新客第一眼不知道我們是台灣舒適女鞋品牌。',
+          goal: '透過品類副標與真實生活情境溝通（如雨天通勤、週末旅行），讓廣告受眾一秒看懂購買理由。'
+        }
+      };
+
+      const internalViewContent = document.getElementById('internalViewContent');
+      function renderInternalView(key) {
+        const d = internalViews[key];
+        internalViewContent.innerHTML = `
+          <h4 style="font-family:var(--font-serif); font-size:16.5px; color:var(--accent-rose-dark); margin-bottom:10px;">${d.title}</h4>
+          <p style="font-size:13.5px; color:var(--text-cocoa); margin-bottom:10px; line-height:1.55;">
+            <strong style="color:var(--text-taupe);">既有痛點：</strong>${d.pain}
+          </p>
+          <p style="font-size:13.5px; color:var(--text-cocoa); line-height:1.55;">
+            <strong style="color:var(--accent-sage);">策略對齊目標：</strong>${d.goal}
+          </p>
+        `;
+      }
+      renderInternalView('owner');
+
+      document.querySelectorAll('#internalViewTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#internalViewTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderInternalView(btn.getAttribute('data-view'));
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         F. Slide 4：台灣電商與 momo 互動 SVG 圖表
+         ------------------------------------------------------------------------ */
+      const ecData = [
+        { q: '114Q1', rev: 812, yoy: '+1.20%', note: '高基期盤整期，消費趨於保守' },
+        { q: '114Q2', rev: 845, yoy: '+2.45%', note: '年中檔期溫和回升' },
+        { q: '114Q3', rev: 868, yoy: '+3.10%', note: '零售庫存去化接近尾聲' },
+        { q: '114Q4', rev: 965, yoy: '+4.15%', note: '雙11與年末旺季帶動回溫' },
+        { q: '115Q1', rev: 848, yoy: '+4.43%', note: '2026 開年需求穩健延續' },
+        { q: '115Q2', rev: 894, yoy: '+5.78%', note: '線上消費動能明顯加速' },
+        { q: '115Q3', rev: 935, yoy: '+7.76%', note: '創近兩年單季年增率新高' }
+      ];
+
+      function buildEcChart() {
+        const w = 440, h = 220;
+        const padL = 38, padR = 20, padT = 26, padB = 34;
+        const chartW = w - padL - padR;
+        const chartH = h - padT - padB;
+        const maxRev = 1050;
+        const barW = 30;
+        const step = chartW / ecData.length;
+
+        let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; max-height:230px; overflow:visible;">`;
+        // 水平參考線
+        [0, 500, 1000].forEach(val => {
+          const y = padT + chartH - (val / maxRev) * chartH;
+          svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E8DDD0" stroke-dasharray="3 3" />`;
+          svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#9E8D83">${val}</text>`;
+        });
+
+        let linePoints = [];
+        ecData.forEach((d, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const barH = (d.rev / maxRev) * chartH;
+          const y = padT + chartH - barH;
+          const isRecent = idx >= 4;
+          const fill = isRecent ? '#B87D6B' : '#D9C8B8';
+
+          linePoints.push(`${cx},${y - 10}`);
+
+          svg += `
+            <g class="ec-bar-group" data-idx="${idx}" style="cursor:pointer;">
+              <rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${barH}" rx="6" fill="${fill}" transition="opacity 0.2s" />
+              <text x="${cx}" y="${y - 14}" text-anchor="middle" font-size="10" font-weight="700" fill="${isRecent ? '#965E4D' : '#7A685E'}">${d.yoy}</text>
+              <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="10.5" fill="#3D2E27">${d.q}</text>
+            </g>
+          `;
+        });
+
+        svg += `<polyline fill="none" stroke="#7D8C75" stroke-width="2" points="${linePoints.join(' ')}" />`;
+        ecData.forEach((d, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const barH = (d.rev / maxRev) * chartH;
+          const y = padT + chartH - barH - 10;
+          svg += `<circle cx="${cx}" cy="${y}" r="3.5" fill="#7D8C75" stroke="#FFFDF9" stroke-width="1.5" />`;
+        });
+
+        svg += `</svg>`;
+        const box = document.getElementById('ecChartBox');
+        box.innerHTML = svg;
+
+        box.querySelectorAll('.ec-bar-group').forEach(g => {
+          g.addEventListener('mousemove', (e) => {
+            const d = ecData[g.getAttribute('data-idx')];
+            showTooltip(e, `<strong>${d.q} 台灣電商營業額</strong><br/>營業額：${d.rev} 億元<br/>年增率：${d.yoy}<br/><span style="color:#E8DDD0;">${d.note}</span>`);
+          });
+          g.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+      buildEcChart();
+
+      const momoData = [
+        { q: '2026 Q1', yoy: 5.3, gmv: '約 282 億', note: '開季穩健成長，生活日用與鞋履需求回升' },
+        { q: '2026 Q2', yoy: 7.1, gmv: '約 304 億', note: '母親節與 618 檔期推升，年增率擴大' },
+        { q: '2026 Q3', yoy: 11.4, gmv: '約 318 億', note: '雙位數強勁成長，顯示品質型消費全面回溫' }
+      ];
+
+      function buildMomoChart() {
+        const w = 420, h = 220;
+        const padL = 44, padR = 30, padT = 30, padB = 36;
+        const chartW = w - padL - padR;
+        const chartH = h - padT - padB;
+        const maxVal = 14;
+        const barW = 54;
+        const step = chartW / momoData.length;
+
+        let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; max-height:230px; overflow:visible;">`;
+        [0, 5, 10].forEach(val => {
+          const y = padT + chartH - (val / maxVal) * chartH;
+          svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E8DDD0" stroke-dasharray="3 3" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#9E8D83">+${val}%</text>`;
+        });
+
+        momoData.forEach((d, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const barH = (d.yoy / maxVal) * chartH;
+          const y = padT + chartH - barH;
+          const colors = ['#D6C5B3', '#C89B63', '#B87D6B'];
+
+          svg += `
+            <g class="momo-bar-group" data-idx="${idx}" style="cursor:pointer;">
+              <rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${barH}" rx="10" fill="${colors[idx]}" />
+              <text x="${cx}" y="${y - 10}" text-anchor="middle" font-size="14" font-family="Noto Serif TC" font-weight="700" fill="#3D2E27">+${d.yoy}%</text>
+              <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="#3D2E27">${d.q}</text>
+            </g>
+          `;
+        });
+        svg += `</svg>`;
+        const box = document.getElementById('momoChartBox');
+        box.innerHTML = svg;
+
+        box.querySelectorAll('.momo-bar-group').forEach(g => {
+          g.addEventListener('mousemove', (e) => {
+            const d = momoData[g.getAttribute('data-idx')];
+            showTooltip(e, `<strong>${d.q} momo 營運表現</strong><br/>GMV 年增率：+${d.yoy}%<br/>預估規模：${d.gmv}<br/><span style="color:#E8DDD0;">${d.note}</span>`);
+          });
+          g.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+      buildMomoChart();
+
+      /* ------------------------------------------------------------------------
+         G. Slide 5：互動四象限矩陣（品牌再造四等級 & 品牌載體象限）
+         ------------------------------------------------------------------------ */
+      const matrices = {
+        rebrand: {
+          topLabel: '▲ 高核心戰略改變程度（客群重定義、價值主張重塑）',
+          bottomLeft: '◀ 局部觸點微調',
+          bottomRight: '全面系統變動範圍 ▶',
+          cells: [
+            {
+              id: 'lv3',
+              badge: '等級三 • 花見小路策略落點 ★',
+              title: '戰略轉型（Strategic Pivot）',
+              short: '保留核心製鞋靈魂，重新定義客群、溝通語言與產品主力結構。',
+              isTarget: true,
+              detailTitle: '等級三：戰略轉型（花見小路最佳路徑）',
+              detailDesc: '我們不需要像「等級四」一樣徹底推翻品牌名稱與歷史，因為 13 年累積的「柔軟好穿口碑」與「台灣微職人溫度」正是最大資產。我們要做的是：將產品重心從文創花布轉向日常百搭舒適鞋，把核心客群對焦到 32–48 歲真實生活女性。',
+              actions: ['保留 Hanamikoji 名稱，增加功能副標', '產品結構調整為 60% 素面日常引流款', '溝通語言由工藝轉譯為日常穿著利益']
+            },
+            {
+              id: 'lv4',
+              badge: '等級四 • 風險過高',
+              title: '全面再造（Total Reinvention）',
+              short: '更名、換 Logo、徹底切割過去客群與視覺基因，重新從零建立認知。',
+              isTarget: false,
+              detailTitle: '等級四：全面再造（不建議採用）',
+              detailDesc: '若直接更名並徹底拋棄既有視覺記憶，將導致過去 13 年累積的數萬名老顧客與 SEO 搜尋流量瞬間歸零，行銷獲客成本將呈倍數暴增。',
+              actions: ['放棄既有品牌名稱與資產', '需投入極高新品牌教育預算', '老客回流難度大幅提高']
+            },
+            {
+              id: 'lv1',
+              badge: '等級一 • 力道不足',
+              title: '體驗優化（Experience Touch-up）',
+              short: '僅微調包裝盒、官網排版或客服話術，未觸及產品線與客群定位問題。',
+              isTarget: false,
+              detailTitle: '等級一：體驗優化（無法解決結構瓶頸）',
+              detailDesc: '目前花見小路面臨的是「花布鞋穿搭場景受限」與「主力商品過度集中」的結構性課題，僅做表面視覺微調無法吸引新客或喚醒沉睡舊客。',
+              actions: ['僅更新視覺包裝或文案潤飾', '產品結構仍以花布為主', '難以突破現有營收天花板']
+            },
+            {
+              id: 'lv2',
+              badge: '等級二 • 治標不治本',
+              title: '品牌刷新（Brand Refresh）',
+              short: '換上全新視覺識別系統（VI）與形象照，但核心商業模式與選品邏輯不變。',
+              isTarget: false,
+              detailTitle: '等級二：品牌刷新（容易淪為表面換裝）',
+              detailDesc: '如果只拍了日系美學形象照，但點進官網依然滿版都是難以搭配的花布鞋，消費者會產生「視覺與產品落差」，反而降低轉換率。',
+              actions: ['全面更換視覺識別與攝影風格', '但商品開發仍停留在舊思維', '容易造成期望落差']
+            }
+          ]
+        },
+        carrier: {
+          topLabel: '▲ 高附加價值／情感與美學認同',
+          bottomLeft: '◀ 平價日常高頻消費',
+          bottomRight: '高奢精品低頻消費 ▶',
+          cells: [
+            {
+              id: 'c1',
+              badge: '黃金甜區 • 花見小路卡位點 ★',
+              title: '日常 × 情感與美學附加價值',
+              short: '價格親民好入手（NT$1,680–2,480），兼具溫柔生活美學與極致舒適。',
+              isTarget: true,
+              detailTitle: '日常 × 附加價值：花見小路的黃金甜區',
+              detailDesc: '現代女性買日常平底鞋，不想穿得像阿嬤健走鞋（純機能），也不想買穿兩次就磨腳的廉價快時尚。花見小路以「日常價格＋微職人美學細節＋寬楦舒適」，完美占領這個高復購區間。',
+              actions: ['高頻率日常出勤（上班、接送、散步）', '合理的日常價格帶，無痛入手包色', '溫柔耐看的日系簡約美學細節']
+            },
+            {
+              id: 'c2',
+              badge: '高奢精品象限',
+              title: '場合／精品 × 身分象徵價值',
+              short: '如 Tod’s、Roger Vivier、Ferragamo，單價破萬，強調奢華地位與正式場合。',
+              isTarget: false,
+              detailTitle: '精品高單價象限（非目標戰場）',
+              detailDesc: '精品平底鞋強調品牌標誌與正式社交場合，價格高昂且保養不易，並非台灣女性每天倒垃圾、接送小孩或雨天通勤會穿的鞋履。',
+              actions: ['單價 NT$15,000 以上', '強調精品地位與社交場合', '日常粗穿心疼、使用頻率受限']
+            },
+            {
+              id: 'c3',
+              badge: '紅海價格戰象限',
+              title: '平價日常 × 純價格／快時尚導向',
+              short: '如網拍平價女鞋、量販鞋店，單價千元以下，拚款式更新速度與低價促銷。',
+              isTarget: false,
+              detailTitle: '平價快時尚紅海（必須避開）',
+              detailDesc: '低價網拍鞋雖然便宜，但鞋底薄硬、版型偏窄，35 歲以上女性穿一次就會腳痛。花見小路不應陷入毛利流血戰。',
+              actions: ['單價 NT$590–1,080', '缺乏足弓支撐與耐穿度', '顧客忠誠度極低']
+            },
+            {
+              id: 'c4',
+              badge: '傳統機能象限',
+              title: '中高價 × 純機能／足部醫療導向',
+              short: '如傳統健康鞋品牌，強調足底筋膜炎機能，但外型厚重老氣、難以搭配服裝。',
+              isTarget: false,
+              detailTitle: '傳統純機能健康鞋（我們的差異化來源）',
+              detailDesc: '許多 35–52 歲女性開始需要「健康鞋的舒適」，但內心強烈抗拒「穿起來顯老」。花見小路正好提供「健康鞋的內在、美學鞋的外表」。',
+              actions: ['舒適度極高但外型偏厚重', '年輕與輕熟女心理抗拒度高', '花見小路可承接其美學升級需求']
+            }
+          ]
+        }
+      };
+
+      let activeMatrixType = 'rebrand';
+      let selectedQuadId = 'lv3';
+
+      function renderMatrix() {
+        const m = matrices[activeMatrixType];
+        document.getElementById('matrixAxisTop').textContent = m.topLabel;
+        document.getElementById('matrixAxisBottom').innerHTML = `<span>${m.bottomLeft}</span><span>${m.bottomRight}</span>`;
+
+        const container = document.getElementById('quadrantCellsContainer');
+        container.innerHTML = '';
+
+        m.cells.forEach(cell => {
+          const el = document.createElement('div');
+          el.className = `quad-cell ${cell.id === selectedQuadId ? 'selected' : ''} ${cell.isTarget ? 'target-star' : ''}`;
+          el.innerHTML = `
+            <div>
+              <div style="font-size:11px; font-weight:700; color:${cell.isTarget ? 'var(--accent-rose-dark)' : 'var(--text-muted)'}; margin-bottom:4px;">
+                ${cell.badge}
+              </div>
+              <div style="font-family:var(--font-serif); font-size:15.5px; font-weight:700; color:var(--text-cocoa);">
+                ${cell.title}
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-taupe); line-height:1.45; margin-top:6px;">
+              ${cell.short}
+            </p>
+          `;
+          el.addEventListener('click', () => {
+            selectedQuadId = cell.id;
+            renderMatrix();
+          });
+          container.appendChild(el);
+        });
+
+        const activeCell = m.cells.find(c => c.id === selectedQuadId) || m.cells[0];
+        const detailPanel = document.getElementById('quadrantDetailPanel');
+        detailPanel.innerHTML = `
+          <div>
+            <span class="tag tag-rose" style="margin-bottom:10px;">象限深度解析</span>
+            <h3 style="font-family:var(--font-serif); font-size:18px; color:var(--text-cocoa); margin-bottom:10px;">
+              ${activeCell.detailTitle}
+            </h3>
+            <p style="font-size:13.5px; color:var(--text-cocoa); line-height:1.6;">
+              ${activeCell.detailDesc}
+            </p>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div style="font-size:12px; font-weight:700; color:var(--accent-rose-dark); margin-bottom:8px;">關鍵特徵與行動啟示：</div>
+            <ul class="list-clean">
+              ${activeCell.actions.map(a => `<li>${a}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      renderMatrix();
+
+      document.querySelectorAll('#matrixModeTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#matrixModeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMatrixType = btn.getAttribute('data-matrix');
+          selectedQuadId = activeMatrixType === 'rebrand' ? 'lv3' : 'c1';
+          renderMatrix();
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         H. Slide 6：競品互動散佈象限地圖
+         ------------------------------------------------------------------------ */
+      const competitors = [
+        { name: '花見小路 (目標定位)', group: 'target', x: 76, y: 78, price: 'NT$1,680–2,480', note: '日常舒適 × 溫柔美學細節，VIVAIA 半價以下最佳替代' },
+        { name: 'VIVAIA', group: 'intl', x: 82, y: 86, price: 'NT$4,200–5,500', note: '國際環保編織平底鞋標竿，單價較高' },
+        { name: 'Onitsuka Tiger', group: 'intl', x: 64, y: 84, price: 'NT$3,800–4,800', note: '文化底蘊轉型現代時尚日常鞋' },
+        { name: 'ECCO / HOKA', group: 'intl', x: 88, y: 55, price: 'NT$4,500–6,800', note: '頂級機能舒適，但外型偏運動或商務' },
+        { name: 'Skechers / NB', group: 'intl', x: 80, y: 42, price: 'NT$2,500–3,800', note: '大眾高舒適運動休閒，缺乏女性溫柔氣質' },
+        { name: 'Converse / Vans', group: 'intl', x: 45, y: 65, price: 'NT$1,800–2,600', note: '經典帆布潮流，但鞋底偏硬、寬腳板不友善' },
+        { name: '阿瘦 / La new', group: 'tw', x: 85, y: 28, price: 'NT$3,000–4,500', note: '台灣在地機能健康鞋，外型較傳統成熟' },
+        { name: 'D+AF / Ann’S', group: 'tw', x: 38, y: 58, price: 'NT$980–1,680', note: '流行女鞋款式多，但耐穿與足弓支撐較弱' },
+        { name: '林果良品 / HTHREE', group: 'craft', x: 62, y: 72, price: 'NT$3,600–5,800', note: '台灣職人手工鞋，偏紳士正裝與高單價' },
+        { name: 'SOU・SOU', group: 'craft', x: 48, y: 85, price: 'NT$2,400–3,600', note: '強烈日本印花識別，但日常百搭性較受限' },
+        { name: 'PAZZO / GU / ZARA', group: 'craft', x: 32, y: 48, price: 'NT$790–1,490', note: '服飾跨界配件鞋，注重當季造型而非長久好走' }
+      ];
+
+      function renderCompScatter(filterGroup = 'all') {
+        const w = 520, h = 320;
+        const pad = 42;
+        const innerW = w - pad * 2;
+        const innerH = h - pad * 2;
+
+        let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100%; max-height:330px;">`;
+        // 背景甜區高亮
+        svg += `<rect x="${pad + innerW * 0.55}" y="${pad}" width="${innerW * 0.45}" height="${innerH * 0.45}" rx="12" fill="#F3E5E0" opacity="0.55" />`;
+        svg += `<text x="${w - pad - 8}" y="${pad + 18}" text-anchor="end" font-size="10.5" font-weight="700" fill="#965E4D">黃金甜區：高舒適 × 美學辨識</text>`;
+
+        // 十字座標軸
+        const midX = pad + innerW / 2;
+        const midY = pad + innerH / 2;
+        svg += `<line x1="${pad}" y1="${midY}" x2="${w - pad}" y2="${midY}" stroke="#D6C5B3" stroke-width="1.5" />`;
+        svg += `<line x1="${midX}" y1="${pad}" x2="${midX}" y2="${h - pad}" stroke="#D6C5B3" stroke-width="1.5" />`;
+
+        // 軸線標籤
+        svg += `<text x="${midX}" y="${pad - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#3D2E27">▲ 高美學質感 / 特色設計</text>`;
+        svg += `<text x="${midX}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#7A685E">▼ 大眾基本款 / 傳統機能</text>`;
+        svg += `<text x="${pad - 6}" y="${midY + 4}" text-anchor="end" font-size="10.5" fill="#7A685E">造型優先</text>`;
+        svg += `<text x="${w - pad + 6}" y="${midY + 4}" text-anchor="start" font-size="10.5" font-weight="600" fill="#3D2E27">極致舒適 ▶</text>`;
+
+        competitors.forEach((c, idx) => {
+          const isMatch = filterGroup === 'all' || c.group === filterGroup || c.group === 'target';
+          const opacity = isMatch ? 1 : 0.22;
+          const cx = pad + (c.x / 100) * innerW;
+          const cy = pad + ((100 - c.y) / 100) * innerH;
+          const isTarget = c.group === 'target';
+          const r = isTarget ? 10 : 6.5;
+          const fill = isTarget ? '#B87D6B' : (c.group === 'intl' ? '#7D8C75' : (c.group === 'tw' ? '#C89B63' : '#7A685E'));
+
+          svg += `
+            <g class="comp-dot" data-idx="${idx}" style="cursor:pointer; opacity:${opacity}; transition:opacity 0.25s;">
+              ${isTarget ? `<circle cx="${cx}" cy="${cy}" r="16" fill="#B87D6B" opacity="0.22" />` : ''}
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#FFFDF9" stroke-width="2" />
+              <text x="${cx}" y="${cy - r - 5}" text-anchor="middle" font-size="${isTarget ? '11.5' : '10'}" font-weight="${isTarget ? '700' : '500'}" fill="${isTarget ? '#965E4D' : '#3D2E27'}">${c.name}</text>
+            </g>
+          `;
+        });
+
+        svg += `</svg>`;
+        const box = document.getElementById('compScatterContainer');
+        box.innerHTML = svg;
+
+        box.querySelectorAll('.comp-dot').forEach(dot => {
+          dot.addEventListener('mousemove', (e) => {
+            const c = competitors[dot.getAttribute('data-idx')];
+            showTooltip(e, `<strong>${c.name}</strong><br/>主力價格帶：${c.price}<br/><span style="color:#E8DDD0;">${c.note}</span>`);
+          });
+          dot.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+      renderCompScatter('all');
+
+      document.querySelectorAll('#compFilterTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#compFilterTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCompScatter(btn.getAttribute('data-comp'));
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         I. Slide 7：銷售結構互動圓餅圖（雙環圈：營業額占比 vs 銷售數量占比）
+         ------------------------------------------------------------------------ */
+      const salesChannels = {
+        web: {
+          title: '近 1 年官網銷售結構',
+          subtitle: '外圈：營業額占比（66.06%）｜內圈：銷售數量占比（39.32%）',
+          heroRev: 66.06,
+          heroQty: 39.32,
+          insightTitle: '主力商品「黃老闆鞋」貢獻近 2/3 官網營收',
+          bullets: [
+            '<strong>高客單與高轉換核心：</strong>「黃老闆鞋」僅占總銷售雙數的 <strong>39.32%</strong>，卻創造了高達 <strong>66.06%</strong> 的營業額，證明顧客願意為「極致好穿的經典款」支付更高單價。',
+            '<strong>長尾款式分散資源：</strong>其餘 60.68% 的銷售數量分散在眾多花布與季節款式，僅貢獻 33.94% 營收，庫存與開發資源明顯被稀釋。',
+            '<strong>策略動作：</strong>集中資源打造「黃老闆鞋家族（素面百搭延伸款）」，複製其高營收轉換模型。'
+          ],
+          badge: '主力高集中度模型'
+        },
+        huashan: {
+          title: '2026 華山文創園區門市銷售結構',
+          subtitle: '外圈：營業額占比（44.08%）｜內圈：銷售數量占比（14.60%）',
+          heroRev: 44.08,
+          heroQty: 14.60,
+          insightTitle: '14.6% 主力鞋款雙數，撐起 44.08% 現場營收',
+          bullets: [
+            '<strong>高溢價核心商品：</strong>主力商品以不到 15% 的銷售件數，貢獻超過 44% 營業額，單價貢獻度是一般商品的 <strong>3 倍以上</strong>。',
+            '<strong>配件連帶銷售亮眼：</strong>近三個月「鞋扣與襪子」已占華山現場總營收 <strong>20%</strong>，有效拉高觀光與散步客的客單價（UPT）。',
+            '<strong>策略動作：</strong>強化現場「素面鞋＋個性鞋扣／襪子」的自由搭配體驗，讓消費者買一雙鞋就能玩出多種風格。'
+          ],
+          badge: '配件（鞋扣/襪子）占營收 20%'
+        },
+        hayashi: {
+          title: '2026 台南林百貨專櫃銷售結構',
+          subtitle: '外圈：營業額占比（57.93%）｜內圈：銷售數量占比（21.86%）',
+          heroRev: 57.93,
+          heroQty: 21.86,
+          insightTitle: '21.86% 主力數量創造 57.93% 營業額',
+          bullets: [
+            '<strong>文化場域中的舒適首選：</strong>林百貨聚集大量國內外旅客與質感生活客群，主力舒適鞋款同樣展現極強的營收爆發力（占近 6 成業績）。',
+            '<strong>產品結構失衡警訊：</strong>高達 78.14% 的銷售件數屬於低單價或零散款式，僅貢獻 42.07% 營收。',
+            '<strong>策略動作：</strong>優化林百貨陳列結構，放大主力舒適鞋履與限定色占比，具備極大坪效成長空間。'
+          ],
+          badge: '主力單品貢獻近 6 成業績'
+        },
+        decade: {
+          title: '近 10 年主力占比演變與各通路成長推估',
+          subtitle: '2016–2026 主力數量占比由 68% 降至 28%，結構優化將釋放 3.4–3.9 倍潛力',
+          isDecade: true,
+          insightTitle: '產品線過度發散後，重新聚焦的 3 倍成長試算',
+          bullets: [
+            '<strong>十年演變軌跡：</strong>2016 年主力鞋款占總銷售數量達 <strong>68%</strong>，隨十年來不斷開發新花色與支線，2026 年主力數量占比稀釋至 <strong>28%</strong>。',
+            '<strong>結構優化成長潛力推估（若將主力結構恢復健康比例）：</strong><br/>• <strong>林百貨：</strong>預估成長 <strong style="color:var(--accent-rose-dark);">+293.2%（3.93 倍）</strong><br/>• <strong>華山門市：</strong>預估成長 <strong style="color:var(--accent-rose-dark);">+286.6%（3.87 倍）</strong><br/>• <strong>官方網站：</strong>預估成長 <strong style="color:var(--accent-rose-dark);">+240.5%（3.41 倍）</strong>'
+          ],
+          badge: '結構聚焦＝3 倍以上增長潛力'
+        }
+      };
+
+      // 繪製精美互動 SVG 雙環圈圖 (Donut Chart)
+      function createDonutSvg(revPct, qtyPct, labelTitle) {
+        const size = 270;
+        const cx = size / 2;
+        const cy = size / 2;
+
+        // 外環：營業額占比
+        const rOut = 96;
+        const cOut = 2 * Math.PI * rOut;
+        const dashOut = (revPct / 100) * cOut;
+
+        // 內環：數量占比
+        const rIn = 66;
+        const cIn = 2 * Math.PI * rIn;
+        const dashIn = (qtyPct / 100) * cIn;
+
+        return `
+          <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+            <div style="font-family:var(--font-serif); font-size:16px; font-weight:700; color:var(--text-cocoa); margin-bottom:6px;">
+              ${labelTitle}
+            </div>
+            <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+              <!-- 外環底軌 (其他款式營業額) -->
+              <circle cx="${cx}" cy="${cy}" r="${rOut}" fill="none" stroke="#E8DDD0" stroke-width="22"
+                class="donut-seg" data-tip="<strong>其他款式｜營業額占比</strong><br/>占比：${(100 - revPct).toFixed(2)}%<br/>品項分散、單價貢獻較低" style="cursor:pointer;" />
+              <!-- 外環主力 (主力商品營業額) -->
+              <circle cx="${cx}" cy="${cy}" r="${rOut}" fill="none" stroke="#B87D6B" stroke-width="22"
+                stroke-dasharray="${dashOut} ${cOut}" stroke-linecap="round"
+                transform="rotate(-90 ${cx} ${cy})"
+                class="donut-seg" data-tip="<strong>主力商品｜營業額占比</strong><br/>占比：<strong style='color:#F3E5E0;'>${revPct}%</strong><br/>高單價、高品牌忠誠度核心" style="cursor:pointer; transition:stroke-dasharray 0.5s ease;" />
+
+              <!-- 內環底軌 (其他款式數量) -->
+              <circle cx="${cx}" cy="${cy}" r="${rIn}" fill="none" stroke="#EDE6DC" stroke-width="18"
+                class="donut-seg" data-tip="<strong>其他款式｜銷售數量占比</strong><br/>占比：${(100 - qtyPct).toFixed(2)}%" style="cursor:pointer;" />
+              <!-- 內環主力 (主力商品數量) -->
+              <circle cx="${cx}" cy="${cy}" r="${rIn}" fill="none" stroke="#7D8C75" stroke-width="18"
+                stroke-dasharray="${dashIn} ${cIn}" stroke-linecap="round"
+                transform="rotate(-90 ${cx} ${cy})"
+                class="donut-seg" data-tip="<strong>主力商品｜銷售數量占比</strong><br/>占比：<strong style='color:#E8EDE5;'>${qtyPct}%</strong>" style="cursor:pointer; transition:stroke-dasharray 0.5s ease;" />
+
+              <!-- 中心數據摘要 -->
+              <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="11" fill="#7A685E">主力營業額占比</text>
+              <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-family="Noto Serif TC" font-size="22" font-weight="700" fill="#965E4D">${revPct}%</text>
+            </svg>
+
+            <!-- 圖例說明 -->
+            <div style="display:flex; gap:18px; font-size:12px; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="width:12px; height:12px; border-radius:3px; background:#B87D6B; display:inline-block;"></span>
+                <span>外圈：主力營業額 (<strong>${revPct}%</strong>)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="width:12px; height:12px; border-radius:3px; background:#7D8C75; display:inline-block;"></span>
+                <span>內圈：主力數量 (<strong>${qtyPct}%</strong>)</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 繪製 10 年演變與三通路成長推估對比圖
+      function createDecadeChartSvg() {
+        return `
+          <div style="width:100%; padding:0 12px;">
+            <div style="font-family:var(--font-serif); font-size:16px; font-weight:700; color:var(--text-cocoa); text-align:center; margin-bottom:12px;">
+              主力商品結構聚焦後：各通路營收成長推估倍數
+            </div>
+            <svg viewBox="0 0 420 220" style="width:100%; max-height:225px;">
+              <!-- 2016 vs 2026 數量占比對比區塊 -->
+              <rect x="16" y="10" width="388" height="58" rx="10" fill="#F4ECE1" />
+              <text x="30" y="34" font-size="12" font-weight="700" fill="#3D2E27">近 10 年主力數量占比變化（2016 ➔ 2026）</text>
+              <text x="30" y="54" font-size="12" fill="#7A685E">從高度集中 <tspan font-weight="700" fill="#965E4D">68%</tspan> 稀釋至 <tspan font-weight="700" fill="#965E4D">28%</tspan>（品項過度發散，亟需重新收斂）</text>
+
+              <!-- 三通路成長推估橫向長條圖 -->
+              <g class="decade-bar" data-tip="<strong>林百貨專櫃推估潛力</strong><br/>營收成長幅度：+293.2%（達現況 3.93 倍）" style="cursor:pointer;">
+                <text x="16" y="102" font-size="12.5" font-weight="600" fill="#3D2E27">林百貨專櫃</text>
+                <rect x="105" y="88" width="235" height="20" rx="6" fill="#B87D6B" />
+                <text x="348" y="103" font-size="12.5" font-weight="700" fill="#965E4D">+293.2% (3.93x)</text>
+              </g>
+
+              <g class="decade-bar" data-tip="<strong>華山門市推估潛力</strong><br/>營收成長幅度：+286.6%（達現況 3.87 倍）" style="cursor:pointer;">
+                <text x="16" y="142" font-size="12.5" font-weight="600" fill="#3D2E27">華山門市</text>
+                <rect x="105" y="128" width="228" height="20" rx="6" fill="#C89B63" />
+                <text x="341" y="143" font-size="12.5" font-weight="700" fill="#8C622B">+286.6% (3.87x)</text>
+              </g>
+
+              <g class="decade-bar" data-tip="<strong>官方網站推估潛力</strong><br/>營收成長幅度：+240.5%（達現況 3.41 倍）" style="cursor:pointer;">
+                <text x="16" y="182" font-size="12.5" font-weight="600" fill="#3D2E27">官方網站</text>
+                <rect x="105" y="168" width="192" height="20" rx="6" fill="#7D8C75" />
+                <text x="305" y="183" font-size="12.5" font-weight="700" fill="#4E5E46">+240.5% (3.41x)</text>
+              </g>
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderSalesChannel(chKey) {
+        const data = salesChannels[chKey];
+        const chartBox = document.getElementById('salesChartContainer');
+        const insightBox = document.getElementById('salesInsightContainer');
+
+        if (data.isDecade) {
+          chartBox.innerHTML = createDecadeChartSvg();
+          chartBox.querySelectorAll('.decade-bar').forEach(el => {
+            el.addEventListener('mousemove', (e) => showTooltip(e, el.getAttribute('data-tip')));
+            el.addEventListener('mouseleave', hideTooltip);
+          });
+        } else {
+          chartBox.innerHTML = createDonutSvg(data.heroRev, data.heroQty, data.title);
+          chartBox.querySelectorAll('.donut-seg').forEach(seg => {
+            seg.addEventListener('mousemove', (e) => showTooltip(e, seg.getAttribute('data-tip')));
+            seg.addEventListener('mouseleave', hideTooltip);
+          });
+        }
+
+        insightBox.innerHTML = `
+          <div class="card-rose" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="tag tag-rose" style="margin-bottom:8px;">${data.badge}</span>
+              <h3 style="font-family:var(--font-serif); font-size:18px; color:var(--text-cocoa); margin-bottom:10px;">
+                ${data.insightTitle}
+              </h3>
+              <ul class="list-clean">
+                ${data.bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+            <div style="font-size:12px; color:var(--text-taupe); padding-top:10px; border-top:1px dashed rgba(184,125,107,0.4);">
+              💡 懸停左側圖表色塊可查看精確百分比數據明細
+            </div>
+          </div>
+        `;
+      }
+      renderSalesChannel('web');
+
+      document.querySelectorAll('#salesChannelTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#salesChannelTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSalesChannel(btn.getAttribute('data-channel'));
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         J. Slide 8：客群切換與老顧客回流營收成長試算器
+         ------------------------------------------------------------------------ */
+      const audienceProfiles = {
+        core: {
+          tag: '核心基本盤 • 最高轉換與口碑來源',
+          title: '35y+ 需要寬鬆感的女性與家庭主婦',
+          traits: [
+            '<strong>真實身形與足部痛點：</strong>體重約 55–70kg，普遍面臨寬腳板、拇指外翻、足底容易疲勞等問題。',
+            '<strong>高步行生活型態：</strong>每天採買、接送孩子、處理家務或帶長輩出遊，需要一雙「套了就走、走一整天也不痛」的鞋。',
+            '<strong>選購心理：</strong>不在意誇張流行，最在意「不磨腳、包覆感好、穿起來顯氣質」。'
+          ]
+        },
+        expand28: {
+          tag: '未來擴散 A • 年輕輕熟女職場切入點',
+          title: '28–32 歲辦公室簡約穿搭女性',
+          traits: [
+            '<strong>通勤與職場痛點：</strong>厭倦高跟鞋與硬底樂福鞋，渴望一雙能搭配西裝褲、長裙的「微正式舒適平底鞋」。',
+            '<strong>審美偏好：</strong>偏好奶茶色、燕麥白、可可棕等莫蘭迪素面色系，低調耐看、不喜歡過於繁複的花布。',
+            '<strong>擴散價值：</strong>一旦在職場建立好口碑，將成為未來十年的長期忠誠客群。'
+          ]
+        },
+        expand52: {
+          tag: '未來擴散 B • 熟齡質感生活延伸',
+          title: '52 歲以上追求「紮實安定感」女性',
+          traits: [
+            '<strong>行走安全感需求：</strong>重視鞋底止滑抓地力、足弓穩定支撐與穿脫便利性（免彎腰綁鞋帶）。',
+            '<strong>文化與情感共鳴：</strong>認同台灣職人手作溫度，也是花見小路最穩定的高客單回購族群。',
+            '<strong>擴散價值：</strong>具備極高的親友推薦力（母女共穿、姊妹團購效應）。'
+          ]
+        }
+      };
+
+      function renderAudience(key) {
+        const a = audienceProfiles[key];
+        document.getElementById('audienceDetailBox').innerHTML = `
+          <span class="tag tag-sage" style="margin-bottom:8px;">${a.tag}</span>
+          <h4 style="font-family:var(--font-serif); font-size:17.5px; color:var(--text-cocoa); margin-bottom:10px;">${a.title}</h4>
+          <ul class="list-clean">
+            ${a.traits.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        `;
+      }
+      renderAudience('core');
+
+      document.querySelectorAll('#audienceTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#audienceTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAudience(btn.getAttribute('data-aud'));
+        });
+      });
+
+      // 滑桿即時試算老客回流帶動營收成長
+      const retentionSlider = document.getElementById('retentionSlider');
+      const retentionRateVal = document.getElementById('retentionRateVal');
+      const revenueLiftVal = document.getElementById('revenueLiftVal');
+
+      retentionSlider.addEventListener('input', () => {
+        const rate = parseInt(retentionSlider.value, 10);
+        retentionRateVal.textContent = `${rate}%`;
+        // 基準 20% 對應 +0%，每提升 20% 帶動 +20% 營業額成長
+        const lift = (rate - 20) * 1.0;
+        revenueLiftVal.textContent = lift === 0 ? '基準水位' : `+${lift.toFixed(1)}%`;
+      });
+
+      /* ------------------------------------------------------------------------
+         K. Slide 9：四大日常情境與商品細節機會互動器
+         ------------------------------------------------------------------------ */
+      const scenarios = [
+        {
+          id: 'errand',
+          icon: '📦',
+          title: '倒垃圾 / 樓下拿包裹',
+          sub: '5 分鐘快出門情境',
+          pain: '穿藍白拖太邋遢、怕遇到鄰居尷尬；穿綁帶帆布鞋又太花時間。',
+          feature: '後踩兩穿設計 / 彈性鬆緊鞋口（免綁帶一秒套入）',
+          spec: '鞋後跟採用柔軟可踩式超纖皮革，一腳蹬入即可優雅出門，兼具得體與懶人便利。'
+        },
+        {
+          id: 'rain',
+          icon: '🌧️',
+          title: '北部多雨日常通勤',
+          sub: '潮濕氣候與捷運步行',
+          pain: '傳統純棉帆布鞋一遇毛毛雨就整雙濕透、難乾又容易產生異味。',
+          feature: '奈米級防潑水塗層 ＋ 快乾透氣鞋墊',
+          spec: '鞋面表層荷葉式防潑水處理，水珠輕拍即落；可拆式抗菌除臭鞋墊，陰雨天也能快速風乾。'
+        },
+        {
+          id: 'family',
+          icon: '🧸',
+          title: '照顧孩子 / 採買家務',
+          sub: '單手抱娃與高頻彎腰',
+          pain: '抱著孩子或提著菜籃時完全無法騰出手綁鞋帶，鞋面也容易被踩髒。',
+          feature: '無鞋帶一體成型楦頭 ＋ 抗污易擦拭材質',
+          spec: '開發防污抗油漬面料，日常灰塵與咖啡漬只需濕紙巾輕擦即可恢復潔淨。'
+        },
+        {
+          id: 'travel',
+          icon: '🧳',
+          title: '週末旅行 / 城市漫步',
+          sub: '日行萬步與行李箱收納',
+          pain: '出國或國內小旅行每天走 1.5 萬步，鞋底太薄腳底板痛，備用鞋又佔行李空間。',
+          feature: '單腳＜180g 超輕量化 ＋ 可折疊收納包設計',
+          spec: '高回彈緩震中底吸收地面衝擊，雙鞋附專屬防塵收納袋，輕鬆塞進行李箱角落。'
+        }
+      ];
+
+      let activeScenarioId = 'errand';
+      function renderScenarios() {
+        const row = document.getElementById('scenarioCardsRow');
+        row.innerHTML = '';
+
+        scenarios.forEach(sc => {
+          const isSel = sc.id === activeScenarioId;
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.cursor = 'pointer';
+          card.style.borderColor = isSel ? 'var(--accent-rose)' : 'var(--border-warm)';
+          card.style.background = isSel ? 'var(--accent-rose-light)' : 'var(--bg-card)';
+          card.innerHTML = `
+            <div style="font-size:26px; margin-bottom:6px;">${sc.icon}</div>
+            <div style="font-family:var(--font-serif); font-size:15.5px; font-weight:700; color:var(--text-cocoa);">${sc.title}</div>
+            <div style="font-size:12px; color:var(--text-taupe); margin-top:2px;">${sc.sub}</div>
+          `;
+          card.addEventListener('click', () => {
+            activeScenarioId = sc.id;
+            renderScenarios();
+          });
+          row.appendChild(card);
+        });
+
+        const cur = scenarios.find(s => s.id === activeScenarioId);
+        document.getElementById('scenarioDetailBox').innerHTML = `
+          <div style="flex:1;">
+            <span class="tag tag-rose" style="margin-bottom:6px;">情境痛點解析：${cur.title}</span>
+            <p style="font-size:14px; color:var(--text-cocoa); line-height:1.6; margin-top:4px;">
+              <strong>消費者真實困擾：</strong>${cur.pain}
+            </p>
+          </div>
+          <div style="width:1px; height:70%; background:var(--border-warm);"></div>
+          <div style="flex:1.15;">
+            <span class="tag tag-sage" style="margin-bottom:6px;">對應產品機能設計機會</span>
+            <div style="font-family:var(--font-serif); font-size:17px; font-weight:700; color:var(--accent-rose-dark); margin:4px 0;">
+              ${cur.feature}
+            </div>
+            <p style="font-size:13.5px; color:var(--text-taupe); line-height:1.55;">
+              ${cur.spec}
+            </p>
+          </div>
+        `;
+      }
+      renderScenarios();
+
+      /* ------------------------------------------------------------------------
+         L. Slide 10：Dear Her 品牌屋互動解析
+         ------------------------------------------------------------------------ */
+      const houseDetails = {
+        mission: {
+          badge: 'BRAND MISSION • 品牌使命',
+          title: 'Made for Her, Designed with Love',
+          desc: '花見小路存在的理由，不是為了銷售冰冷的工業化鞋品，而是以女性視角出發，觀察她在不同人生階段的身體變化與生活節奏，用一雙溫柔貼合的鞋，陪伴她走過每一個平凡卻珍貴的日子。',
+          keyPoints: ['以女性真實體感為設計第一順位', '將對家人的關愛轉化為鞋履細節', '讓「穿鞋」成為每天出門前的愉悅儀式']
+        },
+        vision: {
+          badge: 'BRAND VISION • 品牌願景',
+          title: '32–48 歲台灣女性日常平底鞋指標',
+          desc: '當台灣 32–48 歲女性想買一雙「上班能穿、接送小孩能穿、週末出遊也能穿」的舒適平底鞋時，第一個浮現在腦海的品牌就是花見小路。',
+          keyPoints: ['建立「日常舒適平底鞋」品類心智第一', '成為高復購、高推薦度的台灣國民美學鞋履', '穩健邁向年營收破億與永續 B 型企業']
+        },
+        archetype: {
+          badge: 'BRAND PERSONALITY • 微職人個性',
+          title: '小固執的蝸牛：慢一點，但每一步都踏實',
+          desc: '不同於快時尚品牌的喧囂與急躁，花見小路像是一隻「小固執的蝸牛」——背著對製鞋品質的堅持，不隨波逐流，反覆打磨亞洲女性專屬寬楦與鞋墊弧度，只為換取顧客穿上那一刻的「哇，好舒服」。',
+          keyPoints: ['語氣溫潤誠懇，像懂鞋的老朋友', '不誇大行銷，用真實穿著體感說話', '對細節有近乎執著的溫柔堅持']
+        },
+        unbinding: {
+          badge: 'ASSET UNBINDING • 資產鬆綁原則',
+          title: '保留花布美學與製鞋經驗，解放材質與產地',
+          desc: '過去我們常被「一定要用台灣花布、一定要純手工加硫」綁住，導致開發受限、交期長且穿搭場景窄化。未來我們要「保留品牌靈魂，鬆綁物理限制」：花布化為局部點綴或限定款，同時引入更多機能面料與優質供應鏈。',
+          keyPoints: ['花布從「全部滿版」轉為「精緻局部點綴」', '開放導入超纖皮革、防潑水科技布料', '靈活整合台日與亞洲優質製鞋產能']
+        }
+      };
+
+      function renderHouseDetail(partKey) {
+        const d = houseDetails[partKey];
+        document.getElementById('brandHouseDetail').innerHTML = `
+          <div>
+            <span class="tag tag-rose" style="margin-bottom:10px;">${d.badge}</span>
+            <h3 style="font-family:var(--font-serif); font-size:18.5px; color:var(--text-cocoa); margin-bottom:10px;">${d.title}</h3>
+            <p style="font-size:13.5px; color:var(--text-cocoa); line-height:1.6;">${d.desc}</p>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div style="font-size:12px; font-weight:700; color:var(--accent-rose-dark); margin-bottom:8px;">品牌落地準則：</div>
+            <ul class="list-clean">
+              ${d.keyPoints.map(k => `<li>${k}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      renderHouseDetail('mission');
+
+      document.querySelectorAll('.house-part').forEach(part => {
+        part.addEventListener('click', () => {
+          document.querySelectorAll('.house-part').forEach(p => {
+            p.style.boxShadow = 'none';
+            p.style.borderColor = 'var(--border-warm)';
+          });
+          part.style.boxShadow = '0 8px 22px rgba(184,125,107,0.22)';
+          part.style.borderColor = 'var(--accent-rose)';
+          renderHouseDetail(part.getAttribute('data-part'));
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         M. Slide 11：三層產品組合互動資源配置卡
+         ------------------------------------------------------------------------ */
+      const productTiers = [
+        {
+          id: 't1',
+          rank: '01 優先度最高 • 資源配置 60%',
+          name: '核心引流款（Core Essentials）',
+          sub: '素面百搭休閒鞋與柔韌樂福鞋',
+          role: '流量入口與規模營收引擎',
+          desc: '以奶茶、燕麥、深可可、經典黑等高包容度素面色系為主，搭配黃老闆鞋級別的寬楦舒適鞋墊。負責吸引首次購買的新客，並成為老客日常包色的主力。',
+          skuTip: '精簡 SKU 深度備貨，確保熱門尺碼不斷貨，支撐全通路 60% 以上營業額。'
+        },
+        {
+          id: 't2',
+          rank: '02 優先度次之 • 資源配置 25%',
+          name: '品牌辨識款（Brand Signature）',
+          sub: '獨家原創印花與局部精緻拼接',
+          role: '品牌靈魂與情感溢價載體',
+          desc: '保留花見小路最擅長的原創花布美學，但改以「鞋墊內裡印花、後跟織帶點綴、可拆式花布鞋扣」或季節限量款呈現，讓喜歡花布的老客與送禮客群持續擁有驚喜。',
+          skuTip: '採「限量預購 / 季節限定」模式運作，降低庫存風險並創造話題稀缺性。'
+        },
+        {
+          id: 't3',
+          rank: '03 場景延伸 • 資源配置 15%',
+          name: '場景延伸款（Lifestyle Extension）',
+          sub: '防潑水通勤與超輕量旅行鞋',
+          role: '客單價拉升與特定痛點解方',
+          desc: '針對北部多雨通勤族與喜愛國內外旅行的女性，開發全天候防潑水系列與可折疊收納旅行鞋，成功搶占特定功能需求心智。',
+          skuTip: '結合旅遊季（春節、連假）與梅雨季進行主題式行銷推播，拉高連帶購買率。'
+        }
+      ];
+
+      let activeTierId = 't1';
+      function renderProductTiers() {
+        const container = document.getElementById('productTierCards');
+        container.innerHTML = '';
+
+        productTiers.forEach(t => {
+          const isSel = t.id === activeTierId;
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.cursor = 'pointer';
+          card.style.borderColor = isSel ? 'var(--accent-rose)' : 'var(--border-warm)';
+          card.style.background = isSel ? '#FFF9F5' : 'var(--bg-card)';
+          card.innerHTML = `
+            <span class="tag ${isSel ? 'tag-rose' : 'tag-neutral'}" style="margin-bottom:8px;">${t.rank}</span>
+            <h3 style="font-family:var(--font-serif); font-size:17px; font-weight:700; color:var(--text-cocoa);">${t.name}</h3>
+            <div style="font-size:13px; color:var(--accent-rose-dark); font-weight:600; margin-top:4px;">${t.sub}</div>
+          `;
+          card.addEventListener('click', () => {
+            activeTierId = t.id;
+            renderProductTiers();
+          });
+          container.appendChild(card);
+        });
+
+        const cur = productTiers.find(t => t.id === activeTierId);
+        document.getElementById('productTierDetail').innerHTML = `
+          <div style="font-size:12px; font-weight:700; color:var(--accent-rose-dark); margin-bottom:4px;">
+            角色定位：${cur.role}
+          </div>
+          <h4 style="font-family:var(--font-serif); font-size:18px; color:var(--text-cocoa); margin-bottom:8px;">
+            ${cur.name}
+          </h4>
+          <p style="font-size:13.5px; color:var(--text-cocoa); line-height:1.55; margin-bottom:8px;">
+            ${cur.desc}
+          </p>
+          <div style="font-size:12.5px; color:var(--text-taupe); background:rgba(255,253,249,0.75); padding:8px 12px; border-radius:8px;">
+            <strong>庫存與營運建議：</strong>${cur.skuTip}
+          </div>
+        `;
+      }
+      renderProductTiers();
+
+      /* ------------------------------------------------------------------------
+         N. Slide 12：品牌命名評估與副標方向（互動識別預覽器）
+         ------------------------------------------------------------------------ */
+      const namingProposals = [
+        {
+          id: 'n1',
+          main: 'Hanamikoji',
+          sub: '花見小路手製鞋',
+          badge: '推薦方案 A • 穩健傳承',
+          pros: '完整保留 13 年中英文品牌資產與老客記憶，透過「手製鞋」三個字直覺補齊品類認知。',
+          cons: '「手製」二字仍帶有較傳統工藝感，未來若導入科技機能材質需注意溝通平衡。'
+        },
+        {
+          id: 'n2',
+          main: 'Hanamikoji',
+          sub: '花製鞋',
+          badge: '方案 B • 精煉簡潔',
+          pros: '視覺極度精煉、具日系設計感，將「花見」濃縮為「花」，保留詩意又具備品類識別。',
+          cons: '部分新客可能誤以為「只賣有花朵圖案的鞋子」，需搭配素面主視覺平衡。'
+        },
+        {
+          id: 'n3',
+          main: 'Hanamikoji',
+          sub: '妳的舒適日常鞋',
+          badge: '推薦方案 C • 策略最精準 ★',
+          pros: '完美對齊「Dear Her」品牌內核與「日常舒適美學鞋」定位，新客一眼看懂利益點，老客完全無痛銜接。',
+          cons: '副標字數稍長（7字），在鞋墊燙金等極小載體上可簡化為單獨呈現 Hanamikoji。'
+        },
+        {
+          id: 'n4',
+          main: 'Hanami',
+          sub: '舒適日常鞋',
+          badge: '方案 D • 國際化輕量化',
+          pros: '將英文縮短為更易發音記憶的 Hanami（賞花），去除京都地名包袱，極具國際電商品牌現代感。',
+          cons: '中文舊客搜尋「花見小路」時需做好品牌過渡導引與 SEO 轉址。'
+        },
+        {
+          id: 'n5',
+          main: '小花製鞋',
+          sub: 'Hanami',
+          badge: '方案 E • 親切鄰家感',
+          pros: '中文名稱親切可愛、好記好念，帶有台灣在地生活感與微職人溫度。',
+          cons: '品牌調性偏可愛年輕，對於 40–52 歲追求高質感優雅的客群來說，份量感略顯不足。'
+        }
+      ];
+
+      let activeNamingId = 'n3';
+      function renderNaming() {
+        const listBox = document.getElementById('namingOptionsList');
+        listBox.innerHTML = '';
+
+        namingProposals.forEach(n => {
+          const isSel = n.id === activeNamingId;
+          const btn = document.createElement('div');
+          btn.style.padding = '10px 14px';
+          btn.style.borderRadius = '10px';
+          btn.style.border = `1.5px solid ${isSel ? 'var(--accent-rose)' : 'var(--border-warm)'}`;
+          btn.style.background = isSel ? 'var(--accent-rose-light)' : 'var(--bg-card)';
+          btn.style.cursor = 'pointer';
+          btn.style.display = 'flex';
+          btn.style.justifyContent = 'space-between';
+          btn.style.alignItems = 'center';
+          btn.style.transition = 'all 0.2s ease';
+
+          btn.innerHTML = `
+            <div style="font-family:var(--font-serif); font-size:15px; font-weight:700; color:var(--text-cocoa);">
+              ${n.main} <span style="color:var(--accent-rose); font-weight:400;">｜</span> ${n.sub}
+            </div>
+            <span class="tag ${isSel ? 'tag-rose' : 'tag-neutral'}">${n.badge}</span>
+          `;
+          btn.addEventListener('click', () => {
+            activeNamingId = n.id;
+            renderNaming();
+          });
+          listBox.appendChild(btn);
+        });
+
+        const cur = namingProposals.find(n => n.id === activeNamingId);
+        // 更新左側視覺預覽模擬卡
+        document.getElementById('brandMockupPreview').innerHTML = `
+          <div style="position:absolute; top:16px; left:20px; font-size:11px; color:var(--text-muted); letter-spacing:0.1em;">
+            SHOEBOX &amp; TAG PREVIEW
+          </div>
+          <div style="width:44px; height:44px; border-radius:50%; border:1.5px solid var(--accent-rose); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--accent-rose); font-family:var(--font-serif); font-size:18px;">
+            ✿
+          </div>
+          <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; letter-spacing:0.06em; color:var(--text-cocoa);">
+            ${cur.main}
+          </div>
+          <div style="width:48px; height:1.5px; background:var(--accent-rose); margin:12px 0;"></div>
+          <div style="font-family:var(--font-serif); font-size:18px; font-weight:600; letter-spacing:0.18em; color:var(--accent-rose-dark);">
+            ${cur.sub}
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:16px; letter-spacing:0.08em;">
+            MADE FOR HER, DESIGNED WITH LOVE
+          </div>
+        `;
+
+        // 更新評估說明框
+        document.getElementById('namingEvaluationBox').innerHTML = `
+          <div style="margin-bottom:6px;"><strong style="color:var(--accent-sage);">✔ 策略優勢：</strong>${cur.pros}</div>
+          <div><strong style="color:var(--accent-rose-dark);">▲ 留意面向：</strong>${cur.cons}</div>
+        `;
+      }
+      renderNaming();
+
+      /* ------------------------------------------------------------------------
+         O. Slide 13：短・中・長期藍圖與 2027 行動路線圖切換
+         ------------------------------------------------------------------------ */
+      let activeRoadTab = 'horizon';
+      function renderRoadmap() {
+        const container = document.getElementById('roadmapContentContainer');
+        if (activeRoadTab === 'horizon') {
+          container.innerHTML = `
+            <div class="grid-3" style="height: 100%;">
+              <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:4px solid var(--accent-rose);">
+                <div>
+                  <span class="tag tag-rose" style="margin-bottom:8px;">短期（1–2 年）• 固本對焦</span>
+                  <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">精簡產品線，打爆素面核心款</h3>
+                  <div style="background:var(--accent-sage-light); padding:10px 12px; border-radius:8px; margin-bottom:10px;">
+                    <strong style="font-size:12.5px; color:#3E4D37;">✔ DO（集中資源做）</strong>
+                    <ul class="list-clean" style="margin-top:4px; font-size:12.5px;">
+                      <li>推出「黃老闆鞋」素面日常延伸系列</li>
+                      <li>喚醒老客回流至 40%，衝刺復購率</li>
+                      <li>統一官網與門市視覺為「暖奶油美學」</li>
+                    </ul>
+                  </div>
+                  <div style="background:var(--accent-rose-light); padding:10px 12px; border-radius:8px;">
+                    <strong style="font-size:12.5px; color:var(--accent-rose-dark);">✕ DON'T（果斷停止做）</strong>
+                    <ul class="list-clean" style="margin-top:4px; font-size:12.5px;">
+                      <li>停止無節制開發低轉換率的新花布款式</li>
+                      <li>不盲目追求高成本快閃店與低毛利促銷</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:4px solid var(--accent-ochre);">
+                <div>
+                  <span class="tag tag-ochre" style="margin-bottom:8px;">中期（2–3 年）• 場景與客群擴張</span>
+                  <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">擴大通勤與旅遊客群，穩健展店</h3>
+                  <ul class="list-clean" style="margin-top:8px;">
+                    <li><strong>商品線成熟化：</strong>防潑水通勤系列與超輕量旅行鞋成為第二成長曲線，占營收 25% 以上。</li>
+                    <li><strong>客群雙向破圈：</strong>成功滲透 28–32 歲辦公室輕熟女，並建立熟齡高忠誠會員分級制度。</li>
+                    <li><strong>全通路體驗店評估：</strong>在雙北與台中核心生活商圈，評估開設結合足部量測與穿搭體驗的街邊概念店。</li>
+                  </ul>
+                </div>
+                <div class="card-alt" style="font-size:12.5px; margin-top:12px;">
+                  <strong>關鍵指標：</strong>全通路主力商品營收占比穩定維持 65% 以上，年度會員復購率突破 42%。
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:4px solid var(--accent-sage);">
+                <div>
+                  <span class="tag tag-sage" style="margin-bottom:8px;">長期（5–10 年）• 永續指標品牌</span>
+                  <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">年營收破億、跨界聯名與 B 型企業</h3>
+                  <ul class="list-clean" style="margin-top:8px;">
+                    <li><strong>營收規模里程碑：</strong>穩健突破年營收破億大關，成為台灣女性日常舒適平底鞋領導品牌。</li>
+                    <li><strong>文化與生活跨界聯名：</strong>與台灣優質服飾、旅宿或藝術家聯名，重現花見小路美學高度。</li>
+                    <li><strong>B 型企業（B Corp）認證：</strong>導入環保再生面料、舊鞋回收計畫與友善供應鏈，實踐商業向善。</li>
+                  </ul>
+                </div>
+                <div class="card-alt" style="font-size:12.5px; margin-top:12px;">
+                  <strong>終極願景：</strong>讓台灣每一個重視生活質感的女性，鞋櫃裡都有一雙花見小路。
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="grid-3" style="height: 100%;">
+              <div class="card-rose" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="tag tag-rose">STAGE 1 • 2027 Q1</span>
+                    <strong style="font-size:13px; color:var(--accent-rose-dark);">Month 1 – 3</strong>
+                  </div>
+                  <h3 style="font-family:var(--font-serif); font-size:19px; margin-bottom:10px;">內部對齊與 SKU 健檢盤點</h3>
+                  <ul class="list-clean">
+                    <li>完成團隊對「日常舒適美學鞋」定位與副標定案。</li>
+                    <li>全面盤點近兩年 SKU 銷售數據，淘汰後段 30% 低周轉花布款，釋放營運資金。</li>
+                    <li>啟動「黃老闆鞋素面百搭系列」與防潑水面料打樣測試。</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:var(--accent-rose-dark); font-weight:600; padding-top:10px; border-top:1px dashed rgba(184,125,107,0.4);">
+                  階段產出：品牌策略白皮書、精簡版 SKU 規劃表
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; border:1.5px solid var(--accent-ochre);">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="tag tag-ochre">STAGE 2 • 2027 Q2</span>
+                    <strong style="font-size:13px; color:#8C622B;">Month 4 – 6</strong>
+                  </div>
+                  <h3 style="font-family:var(--font-serif); font-size:19px; margin-bottom:10px;">品牌視覺重塑與老客封測</h3>
+                  <ul class="list-clean">
+                    <li>換上「暖奶油粉棕」全新視覺識別與日常情境形象大片。</li>
+                    <li>針對沉睡老顧客發送「VIP 試穿體驗邀請」，測試素面新款與鞋扣搭配接受度。</li>
+                    <li>華山與林百貨專櫃調整陳列動線，將主力舒適款移至黃金視線區。</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:#8C622B; font-weight:600; padding-top:10px; border-top:1px dashed var(--border-warm);">
+                  階段產出：全新官網視覺上線、首批素面新品上市
+                </div>
+              </div>
+
+              <div class="card-sage" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="tag tag-sage">STAGE 3 • 2027 Q3–Q4</span>
+                      <strong style="font-size:13px; color:#3E4D37;">Month 7 – 12</strong>
+                    </div>
+                  </div>
+                  <h3 style="font-family:var(--font-serif); font-size:19px; margin-bottom:10px;">情境溝通放大與旺季收割</h3>
+                  <ul class="list-clean">
+                    <li>圍繞「雨天通勤、週末旅行、接送孩子」四大情境投放精準數位廣告，拓展 28–32y 新客。</li>
+                    <li>推出「一鞋多穿（素面鞋＋限定花布鞋扣）」組合包，拉高雙11與年末旺季客單價。</li>
+                    <li>檢視全年老客回流率（目標 40%）與全通路坪效成長。</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:#3E4D37; font-weight:600; padding-top:10px; border-top:1px dashed rgba(125,140,117,0.4);">
+                  階段產出：2027 轉型成果複盤與 2028 展店評估報告
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      renderRoadmap();
+
+      document.querySelectorAll('#roadmapTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#roadmapTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeRoadTab = btn.getAttribute('data-road');
+          renderRoadmap();
+        });
+      });
+
+      // 初始化第一頁狀態
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
